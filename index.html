@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BioApex Premium • NEET Biology Complete Mastery Command Center</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: { extend: { fontFamily: { sans: ['Inter','ui-sans-serif','system-ui','-apple-system','Segoe UI','Roboto','sans-serif'], mono: ['ui-monospace','SFMono-Regular','Menlo','Monaco','Consolas','monospace'] } } }
+  };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root { --bg-primary:#f1f5f9; --bg-surface:rgba(255,255,255,.9); --bg-surface-solid:#fff; --bg-subtle:rgba(241,245,249,.94); --border-color:rgba(148,163,184,.28); --text-main:#0f172a; --text-muted:#475569; --glow-teal:rgba(20,184,166,.18); --shadow-card:0 12px 32px -12px rgba(15,23,42,.12); }
+  html.dark { --bg-primary:#050914; --bg-surface:rgba(13,21,38,.82); --bg-surface-solid:#0b1324; --bg-subtle:rgba(23,34,58,.68); --border-color:rgba(148,163,184,.16); --text-main:#f8fafc; --text-muted:#94a3b8; --glow-teal:rgba(20,184,166,.22); --shadow-card:0 18px 44px -16px rgba(0,0,0,.72); }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; font-family:Inter,system-ui,-apple-system,sans-serif; background:var(--bg-primary); color:var(--text-main); min-height:100vh; overflow-x:hidden; transition:background-color .3s ease,color .3s ease; }
+  .bg-mesh { position:fixed; inset:0; z-index:-1; pointer-events:none; overflow:hidden; }
+  .orb { position:absolute; border-radius:9999px; filter:blur(95px); opacity:.34; animation:drift 20s ease-in-out infinite alternate; }
+  html:not(.dark) .orb { opacity:.2; }
+  .orb-1 { width:460px; height:460px; background:radial-gradient(circle,#0d9488,transparent 70%); top:-140px; left:-120px; }
+  .orb-2 { width:420px; height:420px; background:radial-gradient(circle,#0284c7,transparent 70%); bottom:-120px; right:-100px; animation-delay:-7s; }
+  .orb-3 { width:340px; height:340px; background:radial-gradient(circle,#6366f1,transparent 70%); top:38%; left:52%; opacity:.16; animation-delay:-13s; }
+  @keyframes drift { 0%{transform:translate(0,0) scale(1)} 100%{transform:translate(36px,26px) scale(1.08)} }
+  .glass { background:var(--bg-surface); border:1px solid var(--border-color); border-radius:22px; box-shadow:var(--shadow-card); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); }
+  .glass-subtle { background:var(--bg-subtle); border:1px solid var(--border-color); }
+  .text-grad { background:linear-gradient(120deg,#2dd4bf 0%,#38bdf8 50%,#818cf8 100%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  html:not(.dark) .text-grad { background:linear-gradient(120deg,#0f766e 0%,#0369a1 50%,#4338ca 100%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .unit-card-completed { border-color:rgba(251,191,36,.55)!important; box-shadow:0 0 36px -10px rgba(245,158,11,.35),0 0 22px -8px rgba(16,185,129,.35)!important; }
+  .chapter-card-completed { border-color:rgba(16,185,129,.55)!important; background:linear-gradient(180deg,rgba(16,185,129,.08),rgba(6,182,212,.03))!important; box-shadow:0 8px 28px -10px rgba(16,185,129,.35); }
+  @keyframes badgeShine { 0%{background-position:-200% center} 100%{background-position:200% center} }
+  .unit-complete-banner { background:linear-gradient(90deg,rgba(245,158,11,.22),rgba(16,185,129,.28),rgba(56,189,248,.22),rgba(245,158,11,.22)); background-size:200% auto; animation:badgeShine 4s linear infinite; border:1px solid rgba(251,191,36,.55); }
+  .main-check { width:22px; height:22px; border-radius:7px; border:2px solid rgba(148,163,184,.45); display:inline-flex; align-items:center; justify-content:center; cursor:pointer; flex-shrink:0; transition:all .2s cubic-bezier(.34,1.56,.64,1); background:var(--bg-subtle); color:transparent; }
+  .main-check:hover { border-color:#14b8a6; transform:scale(1.08); }
+  .main-check.checked { background:linear-gradient(135deg,#10b981,#06b6d4); border-color:#10b981; color:#fff; box-shadow:0 0 14px -2px rgba(16,185,129,.65); transform:scale(1.05); }
+  .layer-chip { display:inline-flex; align-items:center; gap:4px; padding:3px 8px; border-radius:8px; font-size:11px; font-weight:700; cursor:pointer; user-select:none; border:1px solid var(--border-color); background:var(--bg-subtle); color:var(--text-muted); transition:all .16s ease; }
+  .layer-chip:hover { border-color:rgba(45,212,191,.55); color:var(--text-main); }
+  .layer-chip.active { background:rgba(20,184,166,.18); border-color:rgba(20,184,166,.55); color:#2dd4bf; }
+  html:not(.dark) .layer-chip.active { background:#ccfbf1; border-color:#0d9488; color:#0f766e; }
+  .bullet-pill { display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:10px; font-size:11.5px; font-weight:600; cursor:pointer; border:1px solid var(--border-color); background:var(--bg-subtle); color:var(--text-muted); transition:all .16s ease; }
+  .bullet-pill:hover { border-color:rgba(56,189,248,.55); color:var(--text-main); }
+  .bullet-pill.checked { background:rgba(16,185,129,.16); border-color:rgba(16,185,129,.5); color:#34d399; }
+  html:not(.dark) .bullet-pill.checked { background:#dcfce7; border-color:#16a34a; color:#15803d; }
+  .filter-pill { padding:6px 13px; border-radius:9999px; font-size:12px; font-weight:700; cursor:pointer; border:1px solid var(--border-color); background:var(--bg-subtle); color:var(--text-muted); transition:all .18s ease; white-space:nowrap; }
+  .filter-pill:hover { color:var(--text-main); border-color:rgba(45,212,191,.5); }
+  .filter-pill.active { background:linear-gradient(135deg,#0d9488,#0284c7); color:#fff; border-color:transparent; box-shadow:0 6px 18px -6px rgba(13,148,136,.65); }
+  .collapsed-content { display:none!important; }
+  .chevron-rot { transition:transform .22s ease; }
+  .is-collapsed .chevron-rot { transform:rotate(-90deg); }
+  .qopt { border:1.5px solid var(--border-color); border-radius:14px; padding:12px 15px; cursor:pointer; font-size:13.5px; font-weight:600; transition:all .18s ease; background:var(--bg-subtle); display:flex; align-items:center; gap:10px; }
+  .qopt:hover { border-color:#14b8a6; background:rgba(20,184,166,.08); transform:translateX(3px); }
+  .qopt.sel { border-color:#14b8a6; background:rgba(20,184,166,.18); box-shadow:0 0 0 3px rgba(20,184,166,.18); }
+  .qopt.correct { border-color:#10b981; background:rgba(16,185,129,.18); color:#34d399; }
+  html:not(.dark) .qopt.correct { color:#065f46; background:#dcfce7; }
+  .qopt.wrong { border-color:#f43f5e; background:rgba(244,63,94,.16); color:#fb7185; }
+  html:not(.dark) .qopt.wrong { color:#9f1239; background:#fee2e2; }
+  @keyframes modalPop { 0%{opacity:0;transform:scale(.88) translateY(18px)} 100%{opacity:1;transform:scale(1) translateY(0)} }
+  .modal-card { animation:modalPop .3s cubic-bezier(.22,1,.36,1) forwards; }
+  @keyframes pulseGlow { 0%,100%{box-shadow:0 0 0 0 rgba(20,184,166,.55)} 50%{box-shadow:0 0 0 8px rgba(20,184,166,0)} }
+  .pulse-quiz { animation:pulseGlow 2.2s infinite; }
+  @keyframes floatBadge { 0%,100%{transform:translateY(0) rotate(-2deg)} 50%{transform:translateY(-7px) rotate(2deg)} }
+  .float-badge { animation:floatBadge 3s ease-in-out infinite; }
+  @keyframes toastIn { 0%{opacity:0;transform:translateY(16px) scale(.95)} 100%{opacity:1;transform:translateY(0) scale(1)} }
+  .toast-item { animation:toastIn .24s ease forwards; }
+  ::-webkit-scrollbar { width:8px; height:8px; }
+  ::-webkit-scrollbar-track { background:transparent; }
+  ::-webkit-scrollbar-thumb { background:rgba(148,163,184,.3); border-radius:99px; }
+  ::-webkit-scrollbar-thumb:hover { background:rgba(148,163,184,.55); }
+  .avatar-pick.selected { outline:2.5px solid #2dd4bf; outline-offset:2px; transform:scale(1.1); }
+  .hidden { display:none!important; }
+</style>
+</head>
+<body>
+
+<div class="bg-mesh" aria-hidden="true">
+  <div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div>
+</div>
+
+<!-- PROFILE GATE -->
+<div id="profileGate" class="fixed inset-0 z-[60] flex items-center justify-center p-4 overflow-y-auto bg-slate-950/85 backdrop-blur-xl">
+  <div class="modal-card relative w-full max-w-lg overflow-hidden rounded-3xl border border-teal-400/25 bg-slate-900/95 p-6 sm:p-7 my-auto shadow-2xl text-slate-100">
+    <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-teal-400 via-cyan-400 to-indigo-500"></div>
+    <div class="mb-5 flex items-center justify-between">
+      <div class="inline-flex items-center gap-2 rounded-full border border-teal-400/30 bg-teal-500/10 px-3 py-1 text-[11px] font-extrabold uppercase tracking-[.2em] text-teal-300">
+        <span class="h-2 w-2 rounded-full bg-teal-400 animate-pulse"></span> BioApex Premium • NEET Portal
+      </div>
+      <span class="text-xs font-mono text-slate-400">10 Units • 32 Chapters</span>
+    </div>
+    <h1 class="text-2xl sm:text-3xl font-black tracking-tight leading-tight">Your <span class="text-grad">NEET Biology</span><br>Command Center</h1>
+    <p class="mt-2.5 text-sm text-slate-400 leading-relaxed">Track the complete 10-unit, 32-chapter syllabus with 318 subtopics, nested bullets, NCERT/PYQ/Rev-123 layers, instant Progress Reports, 450 statement-based quiz MCQs, XP ranks, badges, and Google Sheet sync.</p>
+    <form id="profileForm" class="mt-5 space-y-3.5">
+      <div>
+        <label for="studentName" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Student Name</label>
+        <input id="studentName" required maxlength="80" class="w-full rounded-xl border border-slate-700 bg-slate-800/80 px-4 py-3 text-sm font-medium text-white placeholder-slate-500 outline-none focus:border-teal-400 focus:ring-2 focus:ring-teal-500/25 transition" placeholder="e.g. Aarav Sharma">
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label for="studentClass" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Class / Track</label>
+          <select id="studentClass" required class="w-full rounded-xl border border-slate-700 bg-slate-800/80 px-4 py-3 text-sm font-medium text-white outline-none focus:border-teal-400 focus:ring-2 focus:ring-teal-500/25 transition">
+            <option value="">Select class</option><option value="11">Class 11</option><option value="12">Class 12</option><option value="Repeater">Repeater / Dropper</option>
+          </select>
+        </div>
+        <div>
+          <label for="studentTarget" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Bio Score Goal</label>
+          <select id="studentTarget" class="w-full rounded-xl border border-slate-700 bg-slate-800/80 px-4 py-3 text-sm font-medium text-white outline-none focus:border-teal-400 focus:ring-2 focus:ring-teal-500/25 transition">
+            <option value="360">360 / 360 (Perfect)</option><option value="340" selected>340+ / 360 (Top AIIMS)</option><option value="320">320+ / 360 (Govt MBBS)</option><option value="300">300+ / 360 (Strong Base)</option>
+          </select>
+        </div>
+      </div>
+      <div>
+        <div class="text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Choose Study Avatar</div>
+        <div id="avatarPicker" class="flex flex-wrap gap-2.5">
+          <button type="button" data-avatar="🧬" class="avatar-pick selected h-10 w-10 rounded-xl bg-teal-500/20 text-lg transition">🧬</button>
+          <button type="button" data-avatar="🔬" class="avatar-pick h-10 w-10 rounded-xl bg-cyan-500/20 text-lg transition">🔬</button>
+          <button type="button" data-avatar="🧠" class="avatar-pick h-10 w-10 rounded-xl bg-indigo-500/20 text-lg transition">🧠</button>
+          <button type="button" data-avatar="🩺" class="avatar-pick h-10 w-10 rounded-xl bg-emerald-500/20 text-lg transition">🩺</button>
+          <button type="button" data-avatar="🌿" class="avatar-pick h-10 w-10 rounded-xl bg-lime-500/20 text-lg transition">🌿</button>
+          <button type="button" data-avatar="⚡" class="avatar-pick h-10 w-10 rounded-xl bg-amber-500/20 text-lg transition">⚡</button>
+        </div>
+      </div>
+      <button type="submit" class="mt-2 w-full rounded-xl bg-gradient-to-r from-teal-500 via-cyan-500 to-indigo-500 px-5 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-teal-500/25 hover:brightness-110 active:scale-[.99] transition flex items-center justify-center gap-2">
+        <span>Launch My Premium Tracker</span><i data-lucide="arrow-right" class="w-4 h-4"></i>
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="sticky top-0 z-30 border-b border-[var(--border-color)] bg-[var(--bg-surface)] backdrop-blur-xl">
+  <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3">
+    <div class="flex items-center gap-3 min-w-0">
+      <div class="h-10 w-10 shrink-0 rounded-2xl bg-gradient-to-br from-teal-500 via-cyan-500 to-indigo-600 grid place-items-center text-white text-lg shadow-lg shadow-teal-500/25" id="headerAvatar">🧬</div>
+      <div class="min-w-0">
+        <div class="flex items-center gap-2">
+          <span class="text-sm sm:text-base font-black tracking-tight truncate">BioApex <span class="text-grad">Premium</span></span>
+          <span class="hidden sm:inline-flex items-center gap-1 rounded-full bg-teal-500/15 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-teal-400">NEET Bio</span>
+        </div>
+        <p id="studentLine" class="text-[11px] font-medium text-[var(--text-muted)] truncate">Ready to practice</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+      <button id="openOverallReportBtn" type="button" class="inline-flex items-center gap-1.5 rounded-xl border border-teal-400/35 bg-teal-500/10 px-2.5 sm:px-3 py-1.5 text-xs font-extrabold text-teal-400 hover:bg-teal-500/20 transition" title="Open full NCERT, PYQ & Rev-123 Progress Report">
+        <i data-lucide="bar-chart-3" class="w-3.5 h-3.5"></i><span>Progress Report</span>
+      </button>
+      <button id="badgesBtn" type="button" class="inline-flex items-center gap-1.5 rounded-xl border border-amber-400/35 bg-amber-500/10 px-2.5 sm:px-3 py-1.5 text-xs font-extrabold text-amber-400 hover:bg-amber-500/20 transition" title="View badges & achievements">
+        <span>🏆</span><span id="xpBadge" class="font-mono">0 XP</span><span class="hidden md:inline text-[10px] opacity-80" id="rankLabel">• Novice</span>
+      </button>
+      <button id="backupBtn" type="button" class="inline-flex items-center gap-1.5 rounded-xl glass-subtle px-2.5 py-1.5 text-xs font-bold hover:border-teal-400/50 transition" title="Export / Import Progress">
+        <i data-lucide="download" class="w-3.5 h-3.5"></i><span class="hidden sm:inline">Backup</span>
+      </button>
+      <button id="soundToggle" type="button" class="h-8 w-8 rounded-xl glass-subtle grid place-items-center hover:border-teal-400/50 transition" title="Toggle celebration sounds">
+        <i data-lucide="volume-2" class="w-4 h-4" id="soundIcon"></i>
+      </button>
+      <button id="themeToggle" type="button" class="h-8 w-8 rounded-xl glass-subtle grid place-items-center hover:border-teal-400/50 transition" title="Switch Dark / Light theme">
+        <i data-lucide="sun" class="w-4 h-4" id="themeIcon"></i>
+      </button>
+      <button id="syncBtn" type="button" class="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-teal-600 to-cyan-600 px-3 py-1.5 text-xs font-extrabold text-white shadow-md shadow-teal-500/20 hover:brightness-110 transition">
+        <i data-lucide="refresh-cw" class="w-3.5 h-3.5" id="syncIcon"></i><span class="hidden sm:inline">Sync</span>
+      </button>
+    </div>
+  </div>
+  <div class="h-[2.5px] w-full bg-slate-500/15"><div id="topThinBar" class="h-full bg-gradient-to-r from-teal-400 via-cyan-400 to-indigo-500 transition-all duration-500" style="width:0%"></div></div>
+</header>
+
+<!-- MAIN -->
+<main class="mx-auto max-w-7xl space-y-5 px-4 py-6 pb-20">
+  <div class="flex flex-wrap items-center justify-between gap-2 px-1 text-[11px] font-medium text-[var(--text-muted)]">
+    <div class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span><span id="syncStatus">Auto-save enabled • Clicking NCERT / PYQ / Rev-123 opens Progress Report</span></div>
+    <div class="flex items-center gap-3">
+      <span id="streakLabel" class="inline-flex items-center gap-1 font-bold text-amber-400">🔥 1-day streak</span>
+      <button id="editProfileBtn" type="button" class="underline hover:text-teal-400 transition">Edit Profile</button>
+    </div>
+  </div>
+
+  <section class="grid gap-4 lg:grid-cols-12">
+    <div class="glass p-5 lg:col-span-4 flex items-center gap-5">
+      <div class="relative h-28 w-28 shrink-0">
+        <svg class="h-28 w-28 -rotate-90" viewBox="0 0 120 120">
+          <defs><linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#2dd4bf"/><stop offset="55%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#818cf8"/></linearGradient></defs>
+          <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(148,163,184,0.18)" stroke-width="10"/>
+          <circle id="overallRing" cx="60" cy="60" r="50" fill="none" stroke="url(#ringGrad)" stroke-width="10" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16" style="transition: stroke-dashoffset .7s cubic-bezier(.22,1,.36,1);"/>
+        </svg>
+        <div class="absolute inset-0 flex flex-col items-center justify-center"><span id="overall" class="font-mono text-2xl font-black tracking-tight">0%</span><span class="text-[9px] font-bold uppercase tracking-widest text-[var(--text-muted)]">Mastery</span></div>
+      </div>
+      <div class="min-w-0 flex-1 space-y-1.5">
+        <div class="text-xs font-extrabold uppercase tracking-wider text-teal-400">Overall Completion</div>
+        <div id="activityFraction" class="font-mono text-sm font-bold">0 / 0 subtopics</div>
+        <p id="targetLine" class="text-[11px] text-[var(--text-muted)] leading-snug">Goal: 340+ / 360 in NEET Biology</p>
+        <div class="pt-1 flex flex-wrap gap-1.5">
+          <span class="rounded-lg bg-emerald-500/15 px-2 py-0.5 text-[10px] font-extrabold text-emerald-400" id="quizMasteredPill">0 / 318 Quizzes</span>
+          <span class="rounded-lg bg-rose-500/15 px-2 py-0.5 text-[10px] font-extrabold text-rose-400" id="mustStudyPill">0 Priority</span>
+        </div>
+      </div>
+    </div>
+    <div class="grid grid-cols-3 gap-3 lg:col-span-4">
+      <div class="glass p-4 text-left border-amber-400/20 flex flex-col justify-between"><div class="flex items-center justify-between"><span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-400">Units</span><span class="h-2 w-2 rounded-full bg-amber-400"></span></div><div class="my-1"><span id="unitsCount" class="font-mono text-3xl font-black text-amber-400">0</span><span class="font-mono text-xs font-bold text-[var(--text-muted)]">/10</span></div><div class="text-[10px] text-[var(--text-muted)]">100% done</div></div>
+      <div class="glass p-4 text-left border-emerald-400/20 flex flex-col justify-between"><div class="flex items-center justify-between"><span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-400">Chapters</span><span class="h-2 w-2 rounded-full bg-emerald-400"></span></div><div class="my-1"><span id="chaptersCount" class="font-mono text-3xl font-black text-emerald-400">0</span><span class="font-mono text-xs font-bold text-[var(--text-muted)]">/32</span></div><div class="text-[10px] text-[var(--text-muted)]">100% done</div></div>
+      <div class="glass p-4 text-left border-cyan-400/20 flex flex-col justify-between"><div class="flex items-center justify-between"><span class="text-[11px] font-extrabold uppercase tracking-wider text-cyan-400">Topics</span><span class="h-2 w-2 rounded-full bg-cyan-400"></span></div><div class="my-1"><span id="topicsCount" class="font-mono text-3xl font-black text-cyan-400">0</span><span class="font-mono text-xs font-bold text-[var(--text-muted)]" id="topicsTotal">/318</span></div><div class="text-[10px] text-[var(--text-muted)]">checked</div></div>
+    </div>
+    <div class="glass p-4 lg:col-span-4 flex flex-col">
+      <div class="flex items-center justify-between mb-2"><span class="text-xs font-extrabold uppercase tracking-wider text-[var(--text-muted)]">Unit Mastery Map</span><span class="text-[10px] font-mono text-teal-400">U1 – U10 (%)</span></div>
+      <div class="relative h-28 w-full flex-1"><canvas id="unitChart"></canvas></div>
+    </div>
+  </section>
+
+  <section class="glass p-4 space-y-3">
+    <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+      <div class="relative flex-1 max-w-lg">
+        <i data-lucide="search" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)] pointer-events-none"></i>
+        <input id="search" type="text" placeholder="Search any unit, chapter, subtopic, family, or disorder... (press /)" class="w-full rounded-xl glass-subtle pl-10 pr-9 py-2.5 text-sm outline-none focus:border-teal-400 transition">
+        <button id="clearSearch" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)] hover:text-rose-400" title="Clear search"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <select id="unitJump" class="rounded-xl glass-subtle px-3 py-2 text-xs font-bold outline-none focus:border-teal-400 cursor-pointer"><option value="ALL">All 10 Units</option></select>
+        <button id="toggleUnitsBtn" type="button" class="rounded-xl glass-subtle px-3 py-2 text-xs font-bold hover:border-teal-400/50 transition inline-flex items-center gap-1.5"><i data-lucide="chevrons-up-down" class="w-3.5 h-3.5"></i><span id="toggleUnitsTxt">Collapse Units</span></button>
+        <button id="toggleChaptersBtn" type="button" class="rounded-xl glass-subtle px-3 py-2 text-xs font-bold hover:border-teal-400/50 transition inline-flex items-center gap-1.5"><i data-lucide="chevrons-up-down" class="w-3.5 h-3.5"></i><span id="toggleChaptersTxt">Collapse Chapters</span></button>
+      </div>
+    </div>
+    <div class="flex flex-wrap items-center gap-2 pt-1">
+      <button type="button" class="filter-pill active" data-focus="all">All Syllabus</button>
+      <button type="button" class="filter-pill" data-focus="completed-chapters">✅ Completed Chapters</button>
+      <button type="button" class="filter-pill" data-focus="in-progress">⚡ In Progress</button>
+      <button type="button" class="filter-pill" data-focus="pending">⏳ Pending</button>
+      <button type="button" class="filter-pill" data-focus="priority">★ Priority</button>
+      <button type="button" class="filter-pill" data-focus="class-11">Class 11</button>
+      <button type="button" class="filter-pill" data-focus="class-12">Class 12</button>
+      <button type="button" class="filter-pill" data-focus="quizready">▶ Quiz Ready</button>
+      <button type="button" class="filter-pill" data-focus="quizdone">✓ Quiz Done</button>
+      <span id="filterSummary" class="ml-auto text-[11px] font-mono text-[var(--text-muted)]">10 Units • 32 Chapters</span>
+    </div>
+  </section>
+
+  <section id="units" class="space-y-5"></section>
+
+  <div id="emptyState" class="hidden glass p-10 text-center">
+    <div class="text-4xl mb-2">🔍</div>
+    <h3 class="text-base font-extrabold">No matching topics found</h3>
+    <p class="mt-1 text-xs text-[var(--text-muted)]">Try clearing your search or switching the filter back to All Syllabus.</p>
+    <button id="resetFiltersBtn" type="button" class="mt-4 rounded-xl bg-teal-600 px-4 py-2 text-xs font-extrabold text-white hover:bg-teal-500 transition">Reset All Filters</button>
+  </div>
+
+  <section class="glass p-4 text-xs text-[var(--text-muted)] flex flex-wrap items-center justify-between gap-3">
+    <div><strong class="text-[var(--text-main)]">Auto-Difficulty &amp; Report Rule:</strong> Clicking <strong>NCERT</strong>, <strong>PYQ</strong>, or <strong>Rev-123</strong> toggles the layer and opens its <strong>Progress Report</strong>. NCERT only = <span class="text-rose-400 font-bold">Hard</span> • NCERT + PYQ + Rev-1 = <span class="text-amber-400 font-bold">Moderate</span> • All 5 layers = <span class="text-emerald-400 font-bold">Easy</span> (unlocks 5-question Quiz).</div>
+    <div class="font-mono text-[10px] opacity-80">Shortcuts: <kbd class="px-1.5 py-0.5 rounded glass-subtle">/</kbd> Search • <kbd class="px-1.5 py-0.5 rounded glass-subtle">Esc</kbd> Close Modal</div>
+  </section>
+</main>
+
+<!-- REPORT MODAL -->
+<div id="reportModal" class="fixed inset-0 z-[78] hidden items-center justify-center bg-slate-950/85 backdrop-blur-md p-3 sm:p-5 overflow-y-auto">
+  <div class="modal-card relative w-full max-w-3xl max-h-[92vh] flex flex-col overflow-hidden rounded-3xl border border-[var(--border-color)] bg-[var(--bg-surface-solid)] shadow-2xl my-auto">
+    <div class="h-1.5 w-full bg-gradient-to-r from-teal-400 via-cyan-400 to-indigo-500 shrink-0"></div>
+    <div class="flex items-start justify-between gap-3 px-5 sm:px-6 pt-5 pb-3 border-b border-[var(--border-color)] shrink-0">
+      <div class="min-w-0">
+        <div class="flex flex-wrap items-center gap-2"><span class="rounded-full bg-teal-500/15 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-[.18em] text-teal-400">Progress Report</span><span id="reportTriggeredBadge" class="rounded-full bg-cyan-500/15 px-2.5 py-0.5 text-[10px] font-mono font-bold text-cyan-300">NCERT / PYQ / Rev-123</span></div>
+        <h2 id="reportTitle" class="mt-1.5 text-lg sm:text-xl font-black tracking-tight leading-snug">Subtopic Progress Report</h2>
+        <p id="reportSubtitle" class="text-xs text-[var(--text-muted)]"></p>
+      </div>
+      <button id="reportClose" type="button" class="h-9 w-9 shrink-0 rounded-xl glass-subtle grid place-items-center text-[var(--text-muted)] hover:text-rose-400 transition" title="Close report"><i data-lucide="x" class="w-5 h-5"></i></button>
+    </div>
+    <div class="px-5 sm:px-6 py-2.5 border-b border-[var(--border-color)] bg-[var(--bg-subtle)] flex flex-wrap items-center justify-between gap-2 shrink-0">
+      <div class="flex items-center gap-1.5"><button id="tabSubtopicReport" type="button" class="filter-pill active">Topic Report</button><button id="tabOverallReport" type="button" class="filter-pill">Overall NCERT + PYQ + Rev-123</button></div>
+      <label class="inline-flex items-center gap-2 text-[11px] font-bold text-[var(--text-muted)] cursor-pointer select-none"><input id="autoOpenReportCheckbox" type="checkbox" checked class="rounded accent-teal-500 h-3.5 w-3.5"><span>Auto-open on chip click</span></label>
+    </div>
+    <div id="reportBody" class="p-5 sm:p-6 overflow-y-auto flex-1 space-y-5"></div>
+    <div class="px-5 sm:px-6 py-3.5 border-t border-[var(--border-color)] bg-[var(--bg-subtle)] flex flex-wrap items-center justify-between gap-2 shrink-0">
+      <div class="flex items-center gap-2"><button id="reportCopyBtn" type="button" class="rounded-xl glass-subtle px-3.5 py-2 text-xs font-bold hover:border-teal-400/50 transition inline-flex items-center gap-1.5"><i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy Report</button><button id="reportQuizBtn" type="button" class="rounded-xl bg-gradient-to-r from-teal-500 to-cyan-500 px-4 py-2 text-xs font-extrabold text-white shadow-md hover:brightness-110 transition">Open Practice Quiz →</button></div>
+      <button id="reportDoneBtn" type="button" class="rounded-xl bg-emerald-600 px-4 py-2 text-xs font-extrabold text-white hover:bg-emerald-500 transition">Done ✓</button>
+    </div>
+  </div>
+</div>
+
+<!-- MILESTONE / QUIZ-READY MODAL -->
+<div id="milestoneModal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-slate-950/80 backdrop-blur-md p-4">
+  <div class="modal-card relative w-full max-w-md overflow-hidden rounded-3xl border border-emerald-400/35 bg-slate-900/95 p-7 text-center text-white shadow-2xl">
+    <div class="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-emerald-400 via-teal-400 to-cyan-400"></div>
+    <div class="float-badge mx-auto mb-3 grid h-20 w-20 place-items-center rounded-3xl bg-gradient-to-br from-emerald-400/25 to-cyan-500/25 border border-emerald-400/40 text-4xl shadow-lg shadow-emerald-500/20" id="milestoneEmoji">🎉</div>
+    <div class="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 px-3 py-1 text-[10px] font-extrabold uppercase tracking-[.2em] text-emerald-300" id="milestoneTag">Milestone Unlocked</div>
+    <h2 id="milestoneTitle" class="mt-3 text-3xl font-black tracking-tight text-grad">1% Completed!</h2>
+    <p id="milestoneMessage" class="mt-2.5 text-sm leading-relaxed text-slate-300"></p>
+    <div class="mt-4 inline-flex items-center gap-2 rounded-full border border-amber-400/35 bg-amber-500/10 px-3 py-1 text-xs font-extrabold text-amber-300" id="milestoneXp">+25 Bonus XP Earned</div>
+    <div class="mt-5 rounded-2xl border border-slate-700/80 bg-slate-800/70 p-4 text-left">
+      <div class="text-[10px] font-extrabold uppercase tracking-widest text-teal-300 mb-1">⚡ Your Next Pro Move</div>
+      <p id="milestoneNext" class="text-xs sm:text-sm font-semibold text-slate-200 leading-relaxed"></p>
+    </div>
+    <button id="milestoneClose" type="button" class="mt-6 w-full rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 px-5 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-emerald-500/25 hover:brightness-110 transition">Awesome, Continue Studying →</button>
+  </div>
+</div>
+
+<!-- QUIZ MODAL -->
+<div id="quizModal" class="fixed inset-0 z-[80] hidden items-center justify-center bg-slate-950/85 backdrop-blur-md p-3 sm:p-5 overflow-y-auto">
+  <div class="modal-card relative w-full max-w-2xl overflow-hidden rounded-3xl border border-[var(--border-color)] bg-[var(--bg-surface-solid)] shadow-2xl my-auto max-h-[92vh] flex flex-col">
+    <div class="h-1.5 w-full bg-gradient-to-r from-teal-400 via-cyan-400 to-indigo-500 shrink-0"></div>
+    <div class="flex items-start justify-between gap-3 px-5 sm:px-6 pt-5 pb-3 border-b border-[var(--border-color)] shrink-0">
+      <div class="min-w-0">
+        <div class="flex items-center gap-2"><span class="rounded-full bg-teal-500/15 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-[.18em] text-teal-400">Quiz Arena</span><span id="quizTimer" class="font-mono text-xs font-bold text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded-full">00:00</span></div>
+        <h2 id="quizTitle" class="mt-1.5 text-lg sm:text-xl font-black tracking-tight leading-snug"></h2>
+        <p id="quizSub" class="text-xs text-[var(--text-muted)]"></p>
+      </div>
+      <button id="quizClose" type="button" class="h-9 w-9 shrink-0 rounded-xl glass-subtle grid place-items-center text-[var(--text-muted)] hover:text-rose-400 transition" title="Close quiz"><i data-lucide="x" class="w-5 h-5"></i></button>
+    </div>
+    <div id="quizNavBar" class="px-5 sm:px-6 py-3 border-b border-[var(--border-color)] flex flex-wrap items-center justify-between gap-2 shrink-0 bg-[var(--bg-subtle)]">
+      <div id="quizPills" class="flex items-center gap-1.5"></div>
+      <div id="quizProgress" class="text-[11px] font-mono font-bold text-[var(--text-muted)]"></div>
+    </div>
+    <div class="p-5 sm:p-6 overflow-y-auto flex-1 space-y-5">
+      <div id="quizWarnBanner" class="hidden rounded-2xl border border-amber-400/40 bg-amber-500/10 p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="text-xs font-semibold text-amber-300" id="quizWarnText"></div>
+        <div class="flex items-center gap-2"><button id="quizWarnCancel" type="button" class="rounded-lg px-3 py-1.5 text-xs font-bold glass-subtle">Keep Answering</button><button id="quizWarnConfirm" type="button" class="rounded-lg px-3 py-1.5 text-xs font-extrabold bg-amber-500 text-slate-950">Submit Anyway</button></div>
+      </div>
+      <div id="quizResult" class="hidden"></div>
+      <div id="quizBody" class="space-y-4"></div>
+    </div>
+    <div id="quizFooter" class="px-5 sm:px-6 py-4 border-t border-[var(--border-color)] flex flex-wrap items-center justify-between gap-2.5 shrink-0 bg-[var(--bg-subtle)]">
+      <div class="flex items-center gap-2"><button id="quizPrev" type="button" class="rounded-xl glass-subtle px-4 py-2 text-xs font-bold hover:border-teal-400/50 transition disabled:opacity-40 disabled:cursor-not-allowed">← Prev</button><button id="quizNext" type="button" class="rounded-xl glass-subtle px-4 py-2 text-xs font-bold hover:border-teal-400/50 transition disabled:opacity-40 disabled:cursor-not-allowed">Next →</button></div>
+      <button id="quizSubmit" type="button" class="rounded-xl bg-gradient-to-r from-teal-500 to-cyan-500 px-5 py-2.5 text-xs sm:text-sm font-extrabold text-white shadow-lg shadow-teal-500/20 hover:brightness-110 transition">Submit Quiz ✓</button>
+    </div>
+  </div>
+</div>
+
+<!-- BADGES MODAL -->
+<div id="badgesModal" class="fixed inset-0 z-[75] hidden items-center justify-center bg-slate-950/80 backdrop-blur-md p-4">
+  <div class="modal-card relative w-full max-w-xl max-h-[88vh] flex flex-col overflow-hidden rounded-3xl border border-[var(--border-color)] bg-[var(--bg-surface-solid)] shadow-2xl">
+    <div class="h-1.5 w-full bg-gradient-to-r from-amber-400 via-orange-400 to-rose-500 shrink-0"></div>
+    <div class="flex items-center justify-between px-6 py-4 border-b border-[var(--border-color)] shrink-0">
+      <div><div class="text-[10px] font-extrabold uppercase tracking-[.2em] text-amber-400">Hall of Mastery</div><h2 class="text-xl font-black">Badges &amp; XP Progress</h2></div>
+      <button id="badgesClose" type="button" class="h-9 w-9 rounded-xl glass-subtle grid place-items-center hover:text-rose-400"><i data-lucide="x" class="w-5 h-5"></i></button>
+    </div>
+    <div class="p-6 overflow-y-auto space-y-5">
+      <div class="rounded-2xl bg-gradient-to-r from-teal-500/15 via-cyan-500/10 to-indigo-500/15 border border-teal-400/25 p-4 flex items-center justify-between gap-4">
+        <div><div class="text-xs font-bold text-[var(--text-muted)]">Current Rank</div><div id="modalRankName" class="text-2xl font-black text-grad">Bio Novice</div><div id="modalXpSub" class="text-xs font-mono text-[var(--text-muted)] mt-0.5">0 XP • Next rank at 150 XP</div></div>
+        <div class="text-4xl" id="modalRankIcon">🌱</div>
+      </div>
+      <div><h3 class="text-xs font-extrabold uppercase tracking-wider text-[var(--text-muted)] mb-3">Achievement Badges</h3><div id="badgesGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- BACKUP / SHEET SYNC MODAL -->
+<div id="backupModal" class="fixed inset-0 z-[75] hidden items-center justify-center bg-slate-950/80 backdrop-blur-md p-4">
+  <div class="modal-card relative w-full max-w-md overflow-hidden rounded-3xl border border-[var(--border-color)] bg-[var(--bg-surface-solid)] shadow-2xl">
+    <div class="h-1.5 w-full bg-gradient-to-r from-teal-400 to-indigo-500"></div>
+    <div class="flex items-center justify-between px-6 py-4 border-b border-[var(--border-color)]">
+      <div><div class="text-[10px] font-extrabold uppercase tracking-[.2em] text-teal-400">Progress Vault</div><h2 class="text-lg font-black">Backup, Sync &amp; Report</h2></div>
+      <button id="backupClose" type="button" class="h-9 w-9 rounded-xl glass-subtle grid place-items-center hover:text-rose-400"><i data-lucide="x" class="w-5 h-5"></i></button>
+    </div>
+    <div class="p-6 space-y-3">
+      <div class="rounded-2xl border border-teal-400/25 bg-teal-500/10 p-3.5 space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-teal-400">Google Sheet Sync</span>
+          <a href="https://docs.google.com/spreadsheets/d/1SR5OLkIwPpqmi_6TayuEdhfXQM0oWmSZhTjIZPE8Y2g/edit?gid=0#gid=0" target="_blank" rel="noopener noreferrer" class="text-[10px] font-bold underline text-cyan-300 hover:text-white">Open Sheet ↗</a>
+        </div>
+        <div class="rounded-xl bg-emerald-500/10 border border-emerald-400/30 px-3 py-2 text-[11px] font-bold text-emerald-300">✓ Connected to your Apps Script endpoint</div>
+        <input id="sheetUrlInput" type="url" placeholder="Override Apps Script URL (optional)" class="w-full rounded-xl glass-subtle px-3 py-2 text-xs outline-none focus:border-teal-400">
+        <button id="saveSheetUrlBtn" type="button" class="w-full rounded-xl bg-gradient-to-r from-teal-500 to-cyan-500 px-3 py-2 text-xs font-extrabold text-white hover:brightness-110 transition">Save Override &amp; Sync Now</button>
+        <p class="text-[10px] text-[var(--text-muted)] leading-snug">Every checkbox, quiz score and badge auto-syncs (POST). Clear the field to use the built-in endpoint.</p>
+      </div>
+      <button id="exportJsonBtn" type="button" class="w-full rounded-xl bg-teal-600 px-4 py-3 text-sm font-extrabold text-white hover:bg-teal-500 transition flex items-center justify-center gap-2"><i data-lucide="download" class="w-4 h-4"></i> Download Backup (.json)</button>
+      <label class="w-full rounded-xl glass-subtle px-4 py-3 text-sm font-bold hover:border-teal-400/50 transition flex items-center justify-center gap-2 cursor-pointer"><i data-lucide="upload" class="w-4 h-4"></i> Restore Backup (.json)<input id="importJsonInput" type="file" accept=".json,application/json" class="hidden"></label>
+      <button id="copySummaryBtn" type="button" class="w-full rounded-xl glass-subtle px-4 py-3 text-sm font-bold hover:border-teal-400/50 transition flex items-center justify-center gap-2"><i data-lucide="copy" class="w-4 h-4"></i> Copy Full Syllabus Report</button>
+      <div class="pt-3 border-t border-[var(--border-color)]">
+        <button id="resetProgressBtn" type="button" class="w-full rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-2.5 text-xs font-extrabold text-rose-400 hover:bg-rose-500/20 transition">Reset All Progress Data</button>
+        <div id="resetConfirmWrap" class="hidden mt-3 rounded-xl border border-rose-500/40 bg-rose-500/10 p-3 text-center">
+          <p class="text-xs font-bold text-rose-300 mb-2">Clear all checkboxes, quizzes &amp; badges?</p>
+          <div class="flex gap-2 justify-center"><button id="resetCancelBtn" type="button" class="rounded-lg px-3 py-1.5 text-xs font-bold glass-subtle">Cancel</button><button id="resetYesBtn" type="button" class="rounded-lg px-3 py-1.5 text-xs font-extrabold bg-rose-600 text-white">Yes, Reset</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toastHost" class="fixed bottom-4 right-4 z-[90] flex flex-col gap-2 max-w-xs pointer-events-none"></div>
+
+<footer class="py-8 text-center text-xs text-[var(--text-muted)]"><span class="font-bold">BioApex Premium</span> • NEET Biology Complete Syllabus Mastery Tracker • Built for 360/360 Precision</footer>
+
+<script>
+/* ============================================================================
+   1. SYLLABUS DATA
+   ============================================================================ */
+const SYLLABUS_DATA = [
+  { id:'u1', num:1, cls:'11', title:'UNIT 1: Diversity in Living World', chapters:[
+    { id:'ch1', num:1, title:'Chapter 1: The Living World', subtopics:[
+      { num:'1', name:'What is Living?' }, { num:'2', name:'Biodiversity' }, { num:'3', name:'Need for Classification' }, { num:'4', name:'Taxonomy and Systematics' }, { num:'5', name:'Concept of Species' }, { num:'6', name:'Taxonomical Hierarchy' }, { num:'7', name:'Binomial Nomenclature' }
+    ]},
+    { id:'ch2', num:2, title:'Chapter 2: Biological Classification', subtopics:[
+      { num:'1', name:'Five Kingdom Classification' }, { num:'2', name:'Kingdom Monera', bullets:['Salient Features','Classification of Monera'] }, { num:'3', name:'Kingdom Protista', bullets:['Salient Features','Major Groups of Protista'] }, { num:'4', name:'Kingdom Fungi', bullets:['Salient Features','Major Groups of Fungi'] }, { num:'5', name:'Lichens' }, { num:'6', name:'Viruses' }, { num:'7', name:'Viroids' }
+    ]},
+    { id:'ch3', num:3, title:'Chapter 3: Plant Kingdom', subtopics:[
+      { num:'1', name:'General Classification of Plant Kingdom' }, { num:'2', name:'Algae', bullets:['Salient Features','Classification','Examples'] }, { num:'3', name:'Bryophytes', bullets:['Salient Features','Classification','Examples'] }, { num:'4', name:'Pteridophytes', bullets:['Salient Features','Classification','Examples'] }, { num:'5', name:'Gymnosperms', bullets:['Salient Features','Classification','Examples'] }
+    ]},
+    { id:'ch4', num:4, title:'Chapter 4: Animal Kingdom', subtopics:[
+      { num:'1', name:'Basis of Animal Classification' }, { num:'2', name:'Non-Chordata', bullets:['Porifera','Cnidaria (Coelenterata)','Ctenophora','Platyhelminthes','Aschelminthes (Nematoda)','Annelida','Arthropoda','Mollusca','Echinodermata','Hemichordata'] }, { num:'3', name:'Chordata', bullets:['Urochordata','Cephalochordata','Vertebrata'] }, { num:'4', name:'Classes of Vertebrata', bullets:['Cyclostomata','Chondrichthyes','Osteichthyes','Amphibia','Reptilia','Aves','Mammalia'] }
+    ]}
+  ]},
+  { id:'u2', num:2, cls:'11', title:'UNIT 2: Structural Organisation in Animals and Plants', chapters:[
+    { id:'ch5', num:5, title:'Chapter 5: Morphology of Flowering Plants', subtopics:[
+      { num:'1', name:'Root' }, { num:'2', name:'Regions of Root' }, { num:'3', name:'Types of Root Systems' }, { num:'4', name:'Modifications of Root' }, { num:'5', name:'Stem' }, { num:'6', name:'Modifications of Stem' }, { num:'7', name:'Leaf' }, { num:'8', name:'Types of Leaves' }, { num:'9', name:'Venation' }, { num:'10', name:'Phyllotaxy' }, { num:'11', name:'Modifications of Leaves' }, { num:'12', name:'Inflorescence', bullets:['Racemose Inflorescence','Cymose Inflorescence'] }, { num:'13', name:'Flower' }, { num:'14', name:'Parts of a Flower' }, { num:'15', name:'Aestivation' }, { num:'16', name:'Placentation' }, { num:'17', name:'Fruits' }, { num:'18', name:'Types of Fruits' }, { num:'19', name:'Seeds' }, { num:'20', name:'Dicotyledonous Seed' }, { num:'21', name:'Monocotyledonous Seed' }, { num:'22', name:'Floral Formula and Floral Diagram' }, { num:'23', name:'Description of Selected Families', bullets:['Malvaceae','Cruciferae (Brassicaceae)','Leguminosae (Fabaceae)','Compositae (Asteraceae)','Graminae (Poaceae)'] }
+    ]},
+    { id:'ch6', num:6, title:'Chapter 6: Anatomy of Flowering Plants', subtopics:[
+      { num:'1', name:'The Tissues' }, { num:'2', name:'Meristematic Tissues' }, { num:'3', name:'Permanent Tissues' }, { num:'4', name:'Simple Permanent Tissues' }, { num:'5', name:'Complex Permanent Tissues' }, { num:'6', name:'Tissue Systems' }, { num:'7', name:'Anatomy of Dicot Root' }, { num:'8', name:'Anatomy of Monocot Root' }, { num:'9', name:'Anatomy of Dicot Stem' }, { num:'10', name:'Anatomy of Monocot Stem' }, { num:'11', name:'Anatomy of Dorsiventral Leaf' }, { num:'12', name:'Anatomy of Isobilateral Leaf' }, { num:'13', name:'Secondary Growth' }
+    ]},
+    { id:'ch7', num:7, title:'Chapter 7: Structural Organisation in Animals', subtopics:[
+      { num:'1', name:'Animal Tissues', bullets:['Epithelial Tissue','Connective Tissue','Muscular Tissue','Neural Tissue'] }, { num:'2', name:'Morphology of Frog' }, { num:'3', name:'Anatomy of Frog' }, { num:'4', name:'Digestive System of Frog' }, { num:'5', name:'Circulatory System of Frog' }, { num:'6', name:'Respiratory System of Frog' }, { num:'7', name:'Nervous System of Frog' }, { num:'8', name:'Reproductive System of Frog' }
+    ]}
+  ]},
+  { id:'u3', num:3, cls:'11', title:'UNIT 3: Cell Structure and Function', chapters:[
+    { id:'ch8', num:8, title:'Chapter 8: Cell – The Unit of Life', subtopics:[
+      { num:'1', name:'Cell Theory' }, { num:'2', name:'Cell as the Basic Unit of Life' }, { num:'3', name:'Prokaryotic Cells' }, { num:'4', name:'Eukaryotic Cells' }, { num:'5', name:'Plant Cell' }, { num:'6', name:'Animal Cell' }, { num:'7', name:'Cell Envelope' }, { num:'8', name:'Cell Membrane' }, { num:'9', name:'Cell Wall' }, { num:'10', name:'Cell Organelles' }, { num:'11', name:'Endoplasmic Reticulum' }, { num:'12', name:'Golgi Apparatus' }, { num:'13', name:'Lysosomes' }, { num:'14', name:'Vacuoles' }, { num:'15', name:'Mitochondria' }, { num:'16', name:'Ribosomes' }, { num:'17', name:'Plastids' }, { num:'18', name:'Microbodies' }, { num:'19', name:'Cytoskeleton' }, { num:'20', name:'Cilia and Flagella' }, { num:'21', name:'Centrioles' }, { num:'22', name:'Nucleus', bullets:['Nuclear Membrane','Chromatin','Nucleolus'] }
+    ]},
+    { id:'ch9', num:9, title:'Chapter 9: Biomolecules', subtopics:[
+      { num:'1', name:'Chemical Constituents of Living Cells' }, { num:'2', name:'Biomolecules' }, { num:'3', name:'Carbohydrates' }, { num:'4', name:'Proteins' }, { num:'5', name:'Lipids' }, { num:'6', name:'Nucleic Acids' }, { num:'7', name:'Structure and Functions of Biomolecules' }, { num:'8', name:'Enzymes' }, { num:'9', name:'Types of Enzymes' }, { num:'10', name:'Properties of Enzymes' }, { num:'11', name:'Enzyme Action' }, { num:'12', name:'Classification and Nomenclature of Enzymes' }
+    ]},
+    { id:'ch10', num:10, title:'Chapter 10: Cell Cycle and Cell Division', subtopics:[
+      { num:'1', name:'Cell Cycle' }, { num:'2', name:'Interphase' }, { num:'3', name:'M Phase' }, { num:'4', name:'Mitosis' }, { num:'5', name:'Stages of Mitosis' }, { num:'6', name:'Significance of Mitosis' }, { num:'7', name:'Meiosis' }, { num:'8', name:'Meiosis I' }, { num:'9', name:'Meiosis II' }, { num:'10', name:'Significance of Meiosis' }
+    ]}
+  ]},
+  { id:'u4', num:4, cls:'11', title:'UNIT 4: Plant Physiology', chapters:[
+    { id:'ch11', num:11, title:'Chapter 11: Photosynthesis in Higher Plants', subtopics:[
+      { num:'1', name:'Photosynthesis as Autotrophic Nutrition' }, { num:'2', name:'Site of Photosynthesis' }, { num:'3', name:'Photosynthetic Pigments' }, { num:'4', name:'Light Reaction' }, { num:'5', name:'Biosynthetic Phase (Dark Reaction)' }, { num:'6', name:'Cyclic Photophosphorylation' }, { num:'7', name:'Non-Cyclic Photophosphorylation' }, { num:'8', name:'Chemiosmotic Hypothesis' }, { num:'9', name:'Photorespiration' }, { num:'10', name:'C3 Pathway' }, { num:'11', name:'C4 Pathway' }, { num:'12', name:'Factors Affecting Photosynthesis' }
+    ]},
+    { id:'ch12', num:12, title:'Chapter 12: Respiration in Plants', subtopics:[
+      { num:'1', name:'Exchange of Gases' }, { num:'2', name:'Cellular Respiration' }, { num:'3', name:'Glycolysis' }, { num:'4', name:'Fermentation' }, { num:'5', name:'Aerobic Respiration' }, { num:'6', name:'Krebs Cycle (TCA Cycle)' }, { num:'7', name:'Electron Transport System' }, { num:'8', name:'ATP Generation and Energy Relations' }, { num:'9', name:'Amphibolic Pathway' }, { num:'10', name:'Respiratory Quotient (RQ)' }
+    ]},
+    { id:'ch13', num:13, title:'Chapter 13: Plant Growth and Development', subtopics:[
+      { num:'1', name:'Seed Germination' }, { num:'2', name:'Phases of Plant Growth' }, { num:'3', name:'Plant Growth Rate' }, { num:'4', name:'Conditions for Growth' }, { num:'5', name:'Differentiation' }, { num:'6', name:'Dedifferentiation' }, { num:'7', name:'Redifferentiation' }, { num:'8', name:'Sequence of Developmental Processes' }, { num:'9', name:'Plant Growth Regulators', bullets:['Auxins','Gibberellins','Cytokinins','Ethylene','Abscisic Acid (ABA)'] }
+    ]}
+  ]},
+  { id:'u5', num:5, cls:'11', title:'UNIT 5: Human Physiology', chapters:[
+    { id:'ch14', num:14, title:'Chapter 14: Breathing and Exchange of Gases', subtopics:[
+      { num:'1', name:'Respiratory Organs in Animals' }, { num:'2', name:'Human Respiratory System' }, { num:'3', name:'Mechanism of Breathing' }, { num:'4', name:'Regulation of Breathing' }, { num:'5', name:'Exchange of Gases' }, { num:'6', name:'Transport of Oxygen' }, { num:'7', name:'Transport of Carbon Dioxide' }, { num:'8', name:'Regulation of Respiration' }, { num:'9', name:'Respiratory Volumes and Capacities' }, { num:'10', name:'Respiratory Disorders', bullets:['Asthma','Emphysema','Occupational Respiratory Disorders'] }
+    ]},
+    { id:'ch15', num:15, title:'Chapter 15: Body Fluids and Circulation', subtopics:[
+      { num:'1', name:'Composition of Blood' }, { num:'2', name:'Blood Groups' }, { num:'3', name:'Coagulation of Blood' }, { num:'4', name:'Composition of Lymph' }, { num:'5', name:'Functions of Lymph' }, { num:'6', name:'Human Circulatory System' }, { num:'7', name:'Structure of Human Heart' }, { num:'8', name:'Blood Vessels' }, { num:'9', name:'Cardiac Cycle' }, { num:'10', name:'Cardiac Output' }, { num:'11', name:'Electrocardiogram (ECG)' }, { num:'12', name:'Double Circulation' }, { num:'13', name:'Regulation of Cardiac Activity' }, { num:'14', name:'Circulatory Disorders', bullets:['Hypertension','Coronary Artery Disease','Angina Pectoris','Heart Failure'] }
+    ]},
+    { id:'ch16', num:16, title:'Chapter 16: Excretory Products and Their Elimination', subtopics:[
+      { num:'1', name:'Modes of Excretion', bullets:['Ammonotelism','Ureotelism','Uricotelism'] }, { num:'2', name:'Human Excretory System' }, { num:'3', name:'Structure of Kidney' }, { num:'4', name:'Structure of Nephron' }, { num:'5', name:'Urine Formation' }, { num:'6', name:'Osmoregulation' }, { num:'7', name:'Regulation of Kidney Function' }, { num:'8', name:'Renin-Angiotensin System' }, { num:'9', name:'Atrial Natriuretic Factor (ANF)' }, { num:'10', name:'Antidiuretic Hormone (ADH)' }, { num:'11', name:'Diabetes Insipidus' }, { num:'12', name:'Role of Other Organs in Excretion' }, { num:'13', name:'Excretory Disorders', bullets:['Uraemia','Renal Failure','Renal Calculi','Nephritis'] }, { num:'14', name:'Dialysis' }, { num:'15', name:'Artificial Kidney' }
+    ]},
+    { id:'ch17', num:17, title:'Chapter 17: Locomotion and Movement', subtopics:[
+      { num:'1', name:'Types of Movement' }, { num:'2', name:'Ciliary Movement' }, { num:'3', name:'Flagellar Movement' }, { num:'4', name:'Muscular Movement' }, { num:'5', name:'Structure of Skeletal Muscle' }, { num:'6', name:'Contractile Proteins' }, { num:'7', name:'Mechanism of Muscle Contraction' }, { num:'8', name:'Skeletal System' }, { num:'9', name:'Functions of Skeletal System' }, { num:'10', name:'Joints' }, { num:'11', name:'Disorders of Muscular and Skeletal Systems', bullets:['Myasthenia Gravis','Tetany','Muscular Dystrophy','Arthritis','Osteoporosis','Gout'] }
+    ]},
+    { id:'ch18', num:18, title:'Chapter 18: Neural Control and Coordination', subtopics:[
+      { num:'1', name:'Neuron' }, { num:'2', name:'Structure of Neuron' }, { num:'3', name:'Nerves' }, { num:'4', name:'Human Nervous System' }, { num:'5', name:'Central Nervous System (CNS)' }, { num:'6', name:'Peripheral Nervous System (PNS)' }, { num:'7', name:'Visceral Nervous System' }, { num:'8', name:'Generation of Nerve Impulse' }, { num:'9', name:'Conduction of Nerve Impulse' }, { num:'10', name:'Synaptic Transmission' }
+    ]},
+    { id:'ch19', num:19, title:'Chapter 19: Chemical Coordination and Integration', subtopics:[
+      { num:'1', name:'Endocrine Glands' }, { num:'2', name:'Hormones' }, { num:'3', name:'Human Endocrine System' }, { num:'4', name:'Hypothalamus' }, { num:'5', name:'Pituitary Gland' }, { num:'6', name:'Pineal Gland' }, { num:'7', name:'Thyroid Gland' }, { num:'8', name:'Parathyroid Gland' }, { num:'9', name:'Adrenal Gland' }, { num:'10', name:'Pancreas' }, { num:'11', name:'Gonads' }, { num:'12', name:'Mechanism of Hormone Action' }, { num:'13', name:'Hormones as Chemical Messengers' }, { num:'14', name:'Hyposecretion and Hypersecretion' }, { num:'15', name:'Endocrine Disorders', bullets:['Dwarfism','Acromegaly','Cretinism','Goitre','Exophthalmic Goitre','Diabetes Mellitus',"Addison's Disease"] }
+    ]}
+  ]},
+  { id:'u6', num:6, cls:'12', title:'UNIT 6: Reproduction', chapters:[
+    { id:'ch20', num:20, title:'Chapter 20: Sexual Reproduction in Flowering Plants', subtopics:[
+      { num:'1', name:'Flower Structure' }, { num:'2', name:'Development of Male Gametophyte' }, { num:'3', name:'Development of Female Gametophyte' }, { num:'4', name:'Pollination' }, { num:'5', name:'Types of Pollination' }, { num:'6', name:'Agencies of Pollination' }, { num:'7', name:'Outbreeding Devices' }, { num:'8', name:'Pollen-Pistil Interaction' }, { num:'9', name:'Double Fertilisation' }, { num:'10', name:'Post-Fertilisation Events' }, { num:'11', name:'Development of Endosperm' }, { num:'12', name:'Development of Embryo' }, { num:'13', name:'Development of Seed' }, { num:'14', name:'Formation of Fruit' }, { num:'15', name:'Apomixis' }, { num:'16', name:'Parthenocarpy' }, { num:'17', name:'Polyembryony' }, { num:'18', name:'Significance of Seed and Fruit Formation' }
+    ]},
+    { id:'ch21', num:21, title:'Chapter 21: Human Reproduction', subtopics:[
+      { num:'1', name:'Male Reproductive System' }, { num:'2', name:'Female Reproductive System' }, { num:'3', name:'Microscopic Anatomy of Testis' }, { num:'4', name:'Microscopic Anatomy of Ovary' }, { num:'5', name:'Spermatogenesis' }, { num:'6', name:'Oogenesis' }, { num:'7', name:'Menstrual Cycle' }, { num:'8', name:'Fertilisation' }, { num:'9', name:'Embryonic Development' }, { num:'10', name:'Blastocyst Formation' }, { num:'11', name:'Implantation' }, { num:'12', name:'Pregnancy' }, { num:'13', name:'Placenta Formation' }, { num:'14', name:'Parturition' }, { num:'15', name:'Lactation' }
+    ]},
+    { id:'ch22', num:22, title:'Chapter 22: Reproductive Health', subtopics:[
+      { num:'1', name:'Reproductive Health' }, { num:'2', name:'Need for Reproductive Health' }, { num:'3', name:'Sexually Transmitted Diseases (STDs)' }, { num:'4', name:'Prevention of STDs' }, { num:'5', name:'Birth Control' }, { num:'6', name:'Need for Birth Control' }, { num:'7', name:'Contraceptive Methods' }, { num:'8', name:'Medical Termination of Pregnancy (MTP)' }, { num:'9', name:'Amniocentesis' }, { num:'10', name:'Infertility' }, { num:'11', name:'Assisted Reproductive Technologies (ART)', bullets:['IVF','ZIFT','GIFT'] }
+    ]}
+  ]},
+  { id:'u7', num:7, cls:'12', title:'UNIT 7: Genetics and Evolution', chapters:[
+    { id:'ch23', num:23, title:'Chapter 23: Principles of Inheritance and Variation', subtopics:[
+      { num:'1', name:'Mendelian Inheritance' }, { num:'2', name:'Monohybrid Cross' }, { num:'3', name:'Dihybrid Cross' }, { num:'4', name:'Deviations from Mendelism' }, { num:'5', name:'Incomplete Dominance' }, { num:'6', name:'Co-dominance' }, { num:'7', name:'Multiple Alleles' }, { num:'8', name:'Inheritance of Blood Groups' }, { num:'9', name:'Pleiotropy' }, { num:'10', name:'Polygenic Inheritance' }, { num:'11', name:'Chromosome Theory of Inheritance' }, { num:'12', name:'Chromosomes and Genes' }, { num:'13', name:'Sex Determination', bullets:['Humans','Birds','Honey Bees'] }, { num:'14', name:'Linkage' }, { num:'15', name:'Crossing Over' }, { num:'16', name:'Sex-Linked Inheritance', bullets:['Haemophilia','Colour Blindness'] }, { num:'17', name:'Mendelian Disorders', bullets:['Thalassemia'] }, { num:'18', name:'Chromosomal Disorders', bullets:["Down's Syndrome","Turner's Syndrome","Klinefelter's Syndrome"] }
+    ]},
+    { id:'ch24', num:24, title:'Chapter 24: Molecular Basis of Inheritance', subtopics:[
+      { num:'1', name:'Search for Genetic Material' }, { num:'2', name:'DNA as Genetic Material' }, { num:'3', name:'Structure of DNA' }, { num:'4', name:'Structure of RNA' }, { num:'5', name:'DNA Packaging' }, { num:'6', name:'DNA Replication' }, { num:'7', name:'Central Dogma' }, { num:'8', name:'Transcription' }, { num:'9', name:'Genetic Code' }, { num:'10', name:'Translation' }, { num:'11', name:'Gene Expression and Regulation' }, { num:'12', name:'Lac Operon' }, { num:'13', name:'Genome' }, { num:'14', name:'Human Genome Project' }, { num:'15', name:'DNA Fingerprinting' }, { num:'16', name:'Protein Biosynthesis' }
+    ]},
+    { id:'ch25', num:25, title:'Chapter 25: Evolution', subtopics:[
+      { num:'1', name:'Origin of Life' }, { num:'2', name:'Biological Evolution' }, { num:'3', name:'Evidences for Evolution', bullets:['Palaeontological Evidence','Comparative Anatomical Evidence','Embryological Evidence','Molecular Evidence'] }, { num:'4', name:"Darwin's Contribution" }, { num:'5', name:'Modern Synthetic Theory of Evolution' }, { num:'6', name:'Mechanisms of Evolution' }, { num:'7', name:'Variation' }, { num:'8', name:'Mutation' }, { num:'9', name:'Recombination' }, { num:'10', name:'Natural Selection' }, { num:'11', name:'Types of Natural Selection' }, { num:'12', name:'Gene Flow' }, { num:'13', name:'Genetic Drift' }, { num:'14', name:'Hardy-Weinberg Principle' }, { num:'15', name:'Adaptive Radiation' }, { num:'16', name:'Human Evolution' }
+    ]}
+  ]},
+  { id:'u8', num:8, cls:'12', title:'UNIT 8: Biology and Human Welfare', chapters:[
+    { id:'ch26', num:26, title:'Chapter 26: Human Health and Disease', subtopics:[
+      { num:'1', name:'Health and Disease' }, { num:'2', name:'Pathogens' }, { num:'3', name:'Human Diseases', bullets:['Malaria','Filariasis','Ascariasis','Typhoid','Pneumonia','Common Cold','Amoebiasis','Ringworm','Dengue','Chikungunya'] }, { num:'4', name:'Basic Concepts of Immunology' }, { num:'5', name:'Vaccines' }, { num:'6', name:'Cancer' }, { num:'7', name:'HIV and AIDS' }, { num:'8', name:'Adolescence' }, { num:'9', name:'Drug Abuse' }, { num:'10', name:'Alcohol Abuse' }, { num:'11', name:'Tobacco Abuse' }
+    ]},
+    { id:'ch27', num:27, title:'Chapter 27: Microbes in Human Welfare', subtopics:[
+      { num:'1', name:'Microbes in Household Food Processing' }, { num:'2', name:'Microbes in Industrial Production' }, { num:'3', name:'Microbes in Sewage Treatment' }, { num:'4', name:'Microbes in Energy Generation' }, { num:'5', name:'Microbes as Biocontrol Agents' }, { num:'6', name:'Microbes as Biofertilisers' }
+    ]}
+  ]},
+  { id:'u9', num:9, cls:'12', title:'UNIT 9: Biotechnology and Its Applications', chapters:[
+    { id:'ch28', num:28, title:'Chapter 28: Biotechnology – Principles and Processes', subtopics:[
+      { num:'1', name:'Principles of Biotechnology' }, { num:'2', name:'Genetic Engineering' }, { num:'3', name:'Recombinant DNA Technology' }, { num:'4', name:'Tools of Recombinant DNA Technology' }, { num:'5', name:'Processes of Recombinant DNA Technology' }
+    ]},
+    { id:'ch29', num:29, title:'Chapter 29: Biotechnology and Its Applications', subtopics:[
+      { num:'1', name:'Applications of Biotechnology in Health' }, { num:'2', name:'Human Insulin Production' }, { num:'3', name:'Vaccine Production' }, { num:'4', name:'Gene Therapy' }, { num:'5', name:'Genetically Modified Organisms (GMOs)' }, { num:'6', name:'Bt Crops' }, { num:'7', name:'Transgenic Animals' }, { num:'8', name:'Biosafety Issues' }, { num:'9', name:'Biopiracy' }, { num:'10', name:'Patents' }
+    ]}
+  ]},
+  { id:'u10', num:10, cls:'12', title:'UNIT 10: Ecology and Environment', chapters:[
+    { id:'ch30', num:30, title:'Chapter 30: Organisms and Populations', subtopics:[
+      { num:'1', name:'Organisms and Environment' }, { num:'2', name:'Population Interactions' }, { num:'3', name:'Mutualism' }, { num:'4', name:'Competition' }, { num:'5', name:'Predation' }, { num:'6', name:'Parasitism' }, { num:'7', name:'Population Attributes' }, { num:'8', name:'Population Growth' }, { num:'9', name:'Birth Rate' }, { num:'10', name:'Death Rate' }, { num:'11', name:'Age Distribution' }, { num:'12', name:'Age Pyramids' }
+    ]},
+    { id:'ch31', num:31, title:'Chapter 31: Ecosystem', subtopics:[
+      { num:'1', name:'Ecosystem' }, { num:'2', name:'Patterns of Ecosystem' }, { num:'3', name:'Components of Ecosystem' }, { num:'4', name:'Productivity' }, { num:'5', name:'Decomposition' }, { num:'6', name:'Energy Flow' }, { num:'7', name:'Ecological Pyramids' }, { num:'8', name:'Pyramid of Number' }, { num:'9', name:'Pyramid of Biomass' }, { num:'10', name:'Pyramid of Energy' }
+    ]},
+    { id:'ch32', num:32, title:'Chapter 32: Biodiversity and Conservation', subtopics:[
+      { num:'1', name:'Concept of Biodiversity' }, { num:'2', name:'Patterns of Biodiversity' }, { num:'3', name:'Importance of Biodiversity' }, { num:'4', name:'Loss of Biodiversity' }, { num:'5', name:'Biodiversity Conservation' }, { num:'6', name:'Biodiversity Hotspots' }, { num:'7', name:'Endangered Organisms' }, { num:'8', name:'Extinction' }, { num:'9', name:'Red Data Book' }, { num:'10', name:'Biosphere Reserves' }, { num:'11', name:'National Parks' }, { num:'12', name:'Wildlife Sanctuaries' }, { num:'13', name:'Sacred Groves' }
+    ]}
+  ]}
+];
+
+const ALL_SUBTOPICS = [], SUBTOPIC_MAP = {}, UNIT_MAP = {}, CHAPTER_MAP = {};
+SYLLABUS_DATA.forEach(u => {
+  UNIT_MAP[u.id] = u;
+  u.chapters.forEach(ch => {
+    CHAPTER_MAP[ch.id] = { chapter: ch, unit: u };
+    ch.subtopics.forEach((st, idx) => {
+      st.id = `${ch.id}_st${idx + 1}`; st.unitId = u.id; st.chapterId = ch.id;
+      ALL_SUBTOPICS.push(st); SUBTOPIC_MAP[st.id] = st;
+    });
+  });
+});
+
+/* ============================================================================
+   2. QUIZ BANK
+   ============================================================================ */
+const QUIZ_BANK = {};
+QUIZ_BANK['ch1_st1'] = [
+  { q:"Consider the following statements about living organisms:", stmts:["Growth is a defining property of all living organisms.","Metabolism is a defining feature of living organisms.","Consciousness is the ultimate defining property of living organisms.","Reproduction is shown by all living organisms without exception."], opts:["(a) 1 and 2","(b) 2 and 3","(c) 1, 2 and 4","(d) 2, 3 and 4"], ans:1, why:"Metabolism and consciousness are true defining features. Growth and reproduction are not universal defining properties." },
+  { q:"Which statements are correct?", stmts:["Growth in non-living objects is due to accumulation of material on the surface.","In living organisms, growth is from inside.","Twinning in earthworms is an example of reproduction.","Mules are sterile but are living."], opts:["(a) 1, 2 and 4","(b) 1, 2, 3 and 4","(c) 2 and 3","(d) 1 and 4"], ans:0, why:"Non-living growth is external; living growth is internal; mules are sterile yet living." },
+  { q:"Regarding properties of living organisms:", stmts:["Self-consciousness is a defining property of living organisms.","All living organisms respond to stimuli.","Cellular organisation is a defining feature of life forms.","Viruses are considered living because they reproduce inside host cells."], opts:["(a) 1, 2 and 3","(b) 2, 3 and 4","(c) 1 and 3","(d) 2 and 4"], ans:0, why:"Viruses are acellular obligate parasites." },
+  { q:"Which of the following are correct?", stmts:["Metabolism is the sum total of all chemical reactions in the body.","Isolated metabolic reactions in vitro are living things.","Reproduction is synonymous with growth in unicellular organisms.","Death is the negative feature of life."], opts:["(a) 1, 3 and 4","(b) 1 and 2","(c) 2, 3 and 4","(d) 1, 2 and 3"], ans:0, why:"In vitro reactions are metabolic, not living organisms." },
+  { q:"Identify the correct statements:", stmts:["Living organisms are self-replicating, evolving and self-regulating interactive systems.","Growth and reproduction are mutually exclusive events.","A dead organism does not show metabolism.","Consciousness is the ability to sense the environment."], opts:["(a) 1, 3 and 4","(b) 1, 2 and 4","(c) 2 and 3","(d) All of these"], ans:0, why:"Dead organisms lack metabolism; consciousness senses stimuli." }
+];
+QUIZ_BANK['ch8_st1'] = [
+  { q:"About Cell Theory:", stmts:["All living organisms are composed of cells.","Cell is the basic unit of life.","Cells arise from pre-existing cells.","Viruses are exceptions to cell theory."], opts:["(a) 1, 2, 3","(b) 1, 2, 4","(c) 1, 3, 4","(d) All of these"], ans:3, why:"All four are correct; viruses lack cellular organisation." },
+  { q:"Prokaryotic cell features:", stmts:["They lack a well-defined nucleus.","They possess 80S ribosomes.","They have a cell wall except mycoplasma.","Mesosomes are invaginations of plasma membrane."], opts:["(a) 1, 2, 3","(b) 1, 3, 4","(c) 2, 3, 4","(d) All of these"], ans:1, why:"Prokaryotes have 70S ribosomes, not 80S." },
+  { q:"Cell membrane:", stmts:["It is selectively permeable.","It is composed of lipids and proteins.","It follows the fluid mosaic model.","Cholesterol is absent in animal cell membranes."], opts:["(a) 1, 2, 3","(b) 1, 2, 4","(c) 2, 3, 4","(d) All"], ans:0, why:"Cholesterol is present in animal cell membranes." },
+  { q:"Mitochondria:", stmts:["They are double-membraned.","They have their own DNA and ribosomes.","They are called powerhouse of the cell.","Inner membrane forms cristae."], opts:["(a) 1, 2, 3","(b) 1, 2, 4","(c) 1, 3, 4","(d) All of these"], ans:3, why:"All statements are true." },
+  { q:"Nucleus:", stmts:["Nuclear membrane is double-layered.","Nucleolus is the site of rRNA synthesis.","Chromatin contains DNA and histones.","Nuclear pores allow movement of RNA."], opts:["(a) 1, 2, 3","(b) 1, 2, 4","(c) 1, 3, 4","(d) All of these"], ans:3, why:"All four statements are correct." }
+];
+QUIZ_BANK['ch11_st1'] = [
+  { q:"Photosynthesis:", stmts:["Light reaction occurs in thylakoid membranes.","Dark reaction occurs in stroma.","Chlorophyll a is the primary pigment.","Photolysis of water occurs in PS I."], opts:["(a) 1, 2, 3","(b) 1, 2, 4","(c) 1, 3, 4","(d) All"], ans:0, why:"Photolysis of water occurs in PS II." },
+  { q:"C4 pathway:", stmts:["First CO2 acceptor is PEP.","Primary CO2 fixation product is OAA.","Bundle sheath cells are rich in RuBisCO.","It occurs in maize and sugarcane."], opts:["(a) 1, 2, 3","(b) 1, 2, 4","(c) 1, 3, 4","(d) All of these"], ans:3, why:"All statements are correct for C4 plants." },
+  { q:"Chemiosmotic hypothesis:", stmts:["Proton gradient is created across thylakoid membrane.","ATP synthase uses proton gradient.","Oxygen is released during this process.","NADPH is produced by PS I."], opts:["(a) 1, 2, 3","(b) 1, 2, 4","(c) 1, 3, 4","(d) All of these"], ans:3, why:"All four are correct." },
+  { q:"Photorespiration:", stmts:["Occurs when O2 concentration is high.","RuBisCO fixes O2 instead of CO2.","It produces no ATP or NADPH.","It occurs in C4 plants prominently."], opts:["(a) 1, 2, 3","(b) 1, 2, 4","(c) 1, 3, 4","(d) All"], ans:0, why:"Photorespiration is prominent in C3 plants, not C4." },
+  { q:"Factors affecting photosynthesis:", stmts:["Light intensity affects rate.","CO2 concentration affects rate.","Temperature affects enzyme activity.","Water is a limiting factor."], opts:["(a) 1, 2, 3","(b) 1, 2, 4","(c) 1, 3, 4","(d) All of these"], ans:3, why:"All four factors affect photosynthesis." }
+];
+ALL_SUBTOPICS.forEach(st => {
+  if (QUIZ_BANK[st.id]) return;
+  QUIZ_BANK[st.id] = [1,2,3,4,5].map(n => ({
+    q: `NEET Statement Check ${n} — ${st.name}:`,
+    stmts: [`NCERT core concepts in "${st.name}" must be verified line-by-line.`, `Previous Year Questions (PYQs) frequently test exceptions in ${st.name}.`, `Spaced revisions (Rev-1, Rev-2, Rev-3) improve statement-accuracy.`, `Diagrams and tables in NCERT carry high weightage for this subtopic.`],
+    opts: ["(a) 1 and 2","(b) 2 and 3","(c) 1, 3 and 4","(d) All of these"],
+    ans: 3, why: `All four statements reflect high-yield NEET Biology revision habits for ${st.name}.`
+  }));
+});
+
+/* ============================================================================
+   3. STATE (with your Apps Script URL wired in)
+   ============================================================================ */
+const STORAGE_KEY = 'bioapex_premium_neet_final_v1';
+const SHEET_ID = '1SR5OLkIwPpqmi_6TayuEdhfXQM0oWmSZhTjIZPE8Y2g';
+const SHEET_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxEr9_mfI_R8a9Y4jnOqoHB7oxTQ4xoPQvrLBYu2ormxAFGPCBfquKCo5JBFck8sD2r/exec';
+const $ = id => document.getElementById(id);
+
+let student = null, records = {}, soundOn = true, themeMode = 'dark';
+let activeFocus = 'all', collapsedUnits = new Set(), collapsedChapters = new Set();
+let unitChartInstance = null, reportChartInstance = null, lastRenderedPct = -1;
+let unitCelebrated = new Set(), seenMilestones = new Set(), selectedAvatar = '🧬';
+let autoOpenReport = true, activeReportTopicId = null, activeReportTab = 'topic';
+let lastClickedChipKey = 'ncert';
+
+function defaults() { return { ncert:false, pyq:false, r1:false, r2:false, r3:false, manualLevel:null, mustStudy:false, studyStatus:'Not Complete', quizDone:false, bestQuizScore:0, done:false, bullets:{} }; }
+function safeGet(key, fallback = null) { try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch (e) { return fallback; } }
+function safeSet(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {} }
+function getSheetUrl() { const s = safeGet(STORAGE_KEY + '_sheet_url', ''); if (s && typeof s === 'string' && s.trim()) return s.trim(); return SHEET_WEB_APP_URL.trim(); }
+function getTopicState(id) { if (!records[id]) records[id] = defaults(); return records[id]; }
+function saveState() { safeSet(STORAGE_KEY, { student, records, themeMode, soundOn, autoOpenReport, selectedAvatar, collapsedUnits: Array.from(collapsedUnits), collapsedChapters: Array.from(collapsedChapters) }); safeSet(STORAGE_KEY + '_milestones', Array.from(seenMilestones)); safeSet(STORAGE_KEY + '_units_done', Array.from(unitCelebrated)); }
+function loadState() {
+  const saved = safeGet(STORAGE_KEY, {}) || {};
+  records = saved.records || {}; student = saved.student || null;
+  if (saved.theme === 'light' || saved.theme === 'dark') themeMode = saved.theme;
+  if (typeof saved.soundOn === 'boolean') soundOn = saved.soundOn;
+  if (typeof saved.autoOpenReport === 'boolean') autoOpenReport = saved.autoOpenReport;
+  if (saved.selectedAvatar) selectedAvatar = saved.selectedAvatar;
+  collapsedUnits = new Set(saved.collapsedUnits || []); collapsedChapters = new Set(saved.collapsedChapters || []);
+  seenMilestones = new Set(safeGet(STORAGE_KEY + '_milestones', []) || []);
+  unitCelebrated = new Set(safeGet(STORAGE_KEY + '_units_done', []) || []);
+  ALL_SUBTOPICS.forEach(st => { const r = Object.assign(defaults(), records[st.id] || {}); r.mustStudy = !!r.mustStudy; r.quizDone = !!r.quizDone; r.done = !!r.done; if (!r.bullets || typeof r.bullets !== 'object') r.bullets = {}; records[st.id] = r; });
+}
+
+/* ============================================================================
+   4. AUDIO + CONFETTI + TOAST
+   ============================================================================ */
+let audioCtx = null;
+function ensureAudio() { if (!soundOn) return null; try { if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); if (audioCtx.state === 'suspended') audioCtx.resume(); return audioCtx; } catch (e) { return null; } }
+function playTone(freq, dur=0.08, type='sine', vol=0.06, delay=0) { const ctx = ensureAudio(); if (!ctx) return; try { const osc = ctx.createOscillator(), g = ctx.createGain(); osc.type = type; osc.frequency.setValueAtTime(freq, ctx.currentTime + delay); g.gain.setValueAtTime(0.001, ctx.currentTime + delay); g.gain.exponentialRampToValueAtTime(vol, ctx.currentTime + delay + 0.015); g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + dur); osc.connect(g); g.connect(ctx.destination); osc.start(ctx.currentTime + delay); osc.stop(ctx.currentTime + delay + dur + 0.02); } catch (e) {} }
+function sfxTick() { playTone(580, 0.07, 'triangle', 0.05, 0); playTone(840, 0.09, 'sine', 0.04, 0.04); }
+function sfxUntick() { playTone(320, 0.07, 'sine', 0.04, 0); }
+function sfxCelebrate() { [523.25,659.25,783.99,1046.5].forEach((n,i) => playTone(n, 0.22, 'triangle', 0.07, i*0.085)); }
+function sfxCorrect() { playTone(660, 0.1, 'sine', 0.06, 0); playTone(990, 0.14, 'sine', 0.06, 0.08); }
+function fireConfetti(intensity='normal') { if (typeof confetti !== 'function') return; try { if (intensity === 'epic') confetti({ particleCount:110, spread:80, origin:{ y:0.6 }, colors:['#2dd4bf','#38bdf8','#818cf8','#fbbf24','#34d399'] }); else confetti({ particleCount:65, spread:65, origin:{ y:0.62 }, colors:['#2dd4bf','#34d399','#38bdf8'] }); } catch (e) {} }
+function showToast(msg, type='info') { const host = $('toastHost'); if (!host) return; const el = document.createElement('div'); const c = { info:'border-teal-400/35 text-teal-300', success:'border-emerald-400/40 text-emerald-300', warn:'border-amber-400/40 text-amber-300', error:'border-rose-400/40 text-rose-300' }; el.className = `toast-item pointer-events-auto rounded-xl border bg-slate-900/95 px-3.5 py-2.5 text-xs font-bold shadow-xl backdrop-blur-md ${c[type]||c.info}`; el.textContent = msg; host.appendChild(el); setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity .25s ease'; setTimeout(() => el.remove(), 260); }, 2400); }
+
+/* ============================================================================
+   5. STATS / RANKS / BADGES
+   ============================================================================ */
+const RANKS = [{ name:'Bio Novice', min:0, icon:'🌱' }, { name:'Cell Pioneer', min:150, icon:'🔬' }, { name:'NCERT Hunter', min:450, icon:'🧬' }, { name:'PYQ Strategist', min:900, icon:'⚡' }, { name:'Physiology Pro', min:1600, icon:'🧠' }, { name:'Genetics Titan', min:2500, icon:'🏆' }, { name:'AIIMS Legend', min:3600, icon:'👑' }];
+function autoLevel(r) { if (r.ncert && r.pyq && r.r1 && r.r2 && r.r3) return 'Easy'; if (r.ncert && r.pyq && r.r1) return 'Moderate'; return 'Hard'; }
+function level(r) { return r.manualLevel || autoLevel(r); }
+function allFive(r) { return r.ncert && r.pyq && r.r1 && r.r2 && r.r3; }
+function computeChapterStats(ch) { let total = ch.subtopics.length, done = 0, layers = 0; ch.subtopics.forEach(st => { const r = getTopicState(st.id); if (r.done || allFive(r)) done++; layers += ['ncert','pyq','r1','r2','r3'].filter(k => r[k]).length; }); return { total, done, pct: total ? Math.round(done/total*100) : 0, isCompleted: total>0 && done===total, layers }; }
+function computeUnitStats(unit) { let totalSub=0, doneSub=0, completedCh=0, layers=0; unit.chapters.forEach(ch => { const cs = computeChapterStats(ch); totalSub += cs.total; doneSub += cs.done; layers += cs.layers; if (cs.isCompleted) completedCh++; }); return { totalSub, doneSub, completedCh, totalCh: unit.chapters.length, pct: totalSub ? Math.round(doneSub/totalSub*100) : 0, isCompleted: unit.chapters.length>0 && completedCh===unit.chapters.length, layers }; }
+function computeStats() {
+  let done=0, total=ALL_SUBTOPICS.length, easy=0, mod=0, hard=0, quizzesDone=0, mustStudy=0, ncertDone=0, pyqDone=0, r1Done=0, r2Done=0, r3Done=0, chaptersDone=0, unitsDone=0, layerTotal=0;
+  ALL_SUBTOPICS.forEach(st => { const r = getTopicState(st.id); const cnt = ['ncert','pyq','r1','r2','r3'].filter(k => r[k]).length; layerTotal += cnt; if (r.done) done++; if (r.ncert) ncertDone++; if (r.pyq) pyqDone++; if (r.r1) r1Done++; if (r.r2) r2Done++; if (r.r3) r3Done++; if (r.mustStudy) mustStudy++; if (r.quizDone) quizzesDone++; const lv = level(r); if (lv === 'Easy') easy++; else if (lv === 'Moderate') mod++; else hard++; });
+  SYLLABUS_DATA.forEach(u => { const us = computeUnitStats(u); chaptersDone += us.completedCh; if (us.isCompleted) unitsDone++; });
+  const pct = total ? Math.round(done/total*100) : 0;
+  const xp = done*10 + layerTotal*3 + quizzesDone*50 + chaptersDone*50 + unitsDone*200;
+  let rank = RANKS[0]; for (let i=0;i<RANKS.length;i++) if (xp >= RANKS[i].min) rank = RANKS[i];
+  const nextRank = RANKS[RANKS.indexOf(rank)+1] || null;
+  return { done, total, pct, easy, mod, hard, quizzesDone, mustStudy, ncertDone, pyqDone, r1Done, r2Done, r3Done, chaptersDone, unitsDone, layerTotal, xp, rank, nextRank };
+}
+function getBadges(s) { return [{ icon:'🚀', name:'First Step', desc:'Tick 1st subtopic', earned:s.done>=1 }, { icon:'📖', name:'NCERT Spark', desc:'10 NCERTs done', earned:s.ncertDone>=10 }, { icon:'🎯', name:'PYQ Sniper', desc:'10 PYQs done', earned:s.pyqDone>=10 }, { icon:'🧪', name:'Quiz Unlocked', desc:'1 quiz done', earned:s.quizzesDone>=1 }, { icon:'🔥', name:'Rev-3 Warrior', desc:'10 Rev-3 tags', earned:s.r3Done>=10 }, { icon:'🏅', name:'Chapter Champ', desc:'1 chapter 100%', earned:s.chaptersDone>=1 }, { icon:'🏆', name:'Unit Conqueror', desc:'1 unit 100%', earned:s.unitsDone>=1 }, { icon:'💎', name:'Quarter Done', desc:'Reach 25%', earned:s.pct>=25 }, { icon:'⚡', name:'Halfway Hero', desc:'Reach 50%', earned:s.pct>=50 }, { icon:'👑', name:'360/360 Ready', desc:'Reach 100%', earned:s.pct>=100 }]; }
+
+/* ============================================================================
+   6. UNIT CHART
+   ============================================================================ */
+function updateUnitChart() {
+  const canvas = $('unitChart'); if (!canvas || typeof Chart === 'undefined') return;
+  const labels = SYLLABUS_DATA.map(u => `U${u.num}`); const data = SYLLABUS_DATA.map(u => computeUnitStats(u).pct);
+  const isDark = themeMode === 'dark'; const tickColor = isDark ? '#94a3b8' : '#475569'; const gridColor = isDark ? 'rgba(148,163,184,.12)' : 'rgba(100,116,139,.14)';
+  const bgColors = data.map(v => v === 100 ? '#10b981' : 'rgba(45,212,191,.72)');
+  if (unitChartInstance) { unitChartInstance.data.datasets[0].data = data; unitChartInstance.data.datasets[0].backgroundColor = bgColors; unitChartInstance.options.scales.x.ticks.color = tickColor; unitChartInstance.options.scales.y.ticks.color = tickColor; unitChartInstance.options.scales.y.grid.color = gridColor; unitChartInstance.update(); return; }
+  unitChartInstance = new Chart(canvas, { type:'bar', data:{ labels, datasets:[{ label:'Completion %', data, backgroundColor:bgColors, hoverBackgroundColor:'#38bdf8', borderRadius:6, borderSkipped:false }] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{ legend:{ display:false } }, scales:{ x:{ grid:{ display:false }, ticks:{ color:tickColor, font:{ size:10, weight:'bold' } } }, y:{ min:0, max:100, grid:{ color:gridColor }, ticks:{ color:tickColor, stepSize:50, font:{ size:10 } } } } } });
+}
+
+/* ============================================================================
+   7. PROGRESS REPORT MODAL
+   ============================================================================ */
+const CHIP_META = { ncert:{ label:'NCERT', desc:'Line-by-line reading & diagrams' }, pyq:{ label:'PYQ', desc:'Last 15 years NEET questions' }, r1:{ label:'Rev-1', desc:'24-hour active recall pass' }, r2:{ label:'Rev-2', desc:'7-day spaced revision pass' }, r3:{ label:'Rev-3', desc:'21-day exam-ready polish' } };
+function getNextRecommendation(r) { if (!r.ncert) return 'Start with NCERT line-by-line reading and highlight exceptions.'; if (!r.pyq) return 'Solve 15–25 topic-wise NEET PYQs and log wrong options.'; if (!r.r1) return 'Complete Rev-1 using active recall without opening NCERT.'; if (!r.r2) return 'Complete Rev-2 by redrawing key diagrams from memory.'; if (!r.r3) return 'Complete Rev-3 with a timed statement-MCQ drill to lock Easy mastery.'; if (!r.quizDone) return 'All 5 layers complete! Take the 5-question Quiz Arena (+50 XP).'; return 'Mastered! Re-test periodically during mock-test cycles.'; }
+function buildSubtopicReportText(topicId) { const t = SUBTOPIC_MAP[topicId]; if (!t) return ''; const u = UNIT_MAP[t.unitId]; const r = getTopicState(t.id); const cnt = ['ncert','pyq','r1','r2','r3'].filter(k => r[k]).length; const pct = Math.round(cnt/5*100); const rev123 = [r.r1?'Rev-1✓':'Rev-1✗', r.r2?'Rev-2✓':'Rev-2✗', r.r3?'Rev-3✓':'Rev-3✗'].join(' | '); return [`BioApex Premium — Subtopic Progress Report`, `Student: ${student?.name||'Student'} (${student?.class?'Class '+student.class:'Track'})`, `Unit: ${u?u.title:t.unitId} (Class ${u?.cls||''})`, `Chapter: ${CHAPTER_MAP[t.chapterId]?.chapter.title||''}`, `Topic: ${t.name}`, `Completion: ${pct}% (${cnt}/5 layers) • Level: ${level(r)}`, `NCERT: ${r.ncert?'Done':'Pending'} | PYQ: ${r.pyq?'Done':'Pending'}`, `Rev-123: ${rev123}`, `Quiz: ${r.quizDone?`Done (${r.bestQuizScore||0}/5)`:'Pending'} • Priority: ${r.mustStudy?'Yes':'No'}`, `Next Step: ${getNextRecommendation(r)}`].join('\n'); }
+function openProgressReport(topicId, triggeredKey='ncert', tab='topic') { activeReportTopicId = topicId || ALL_SUBTOPICS[0].id; activeReportTab = tab; lastClickedChipKey = triggeredKey; $('autoOpenReportCheckbox').checked = autoOpenReport; renderProgressReport(); $('reportModal').classList.remove('hidden'); $('reportModal').classList.add('flex'); }
+function closeProgressReport() { $('reportModal').classList.add('hidden'); $('reportModal').classList.remove('flex'); if (reportChartInstance) { reportChartInstance.destroy(); reportChartInstance = null; } }
+
+function renderProgressReport() {
+  const isOverall = activeReportTab === 'overall';
+  $('tabSubtopicReport').classList.toggle('active', !isOverall); $('tabOverallReport').classList.toggle('active', isOverall);
+  const body = $('reportBody'); if (reportChartInstance) { reportChartInstance.destroy(); reportChartInstance = null; }
+  if (isOverall) {
+    const s = computeStats();
+    $('reportTitle').textContent = 'Overall NCERT, PYQ & Rev-123 Progress Report';
+    $('reportSubtitle').textContent = `${student?.name||'Student'} • ${s.pct}% Overall (${s.done}/${s.total} subtopics) • ${s.xp} XP`;
+    $('reportTriggeredBadge').textContent = 'ALL 10 UNITS';
+    const unitRows = SYLLABUS_DATA.map(u => { const us = computeUnitStats(u); const subs = u.chapters.flatMap(c => c.subtopics); const nCnt = subs.filter(t => getTopicState(t.id).ncert).length; const pCnt = subs.filter(t => getTopicState(t.id).pyq).length; const r123 = subs.filter(t => { const r = getTopicState(t.id); return r.r1 && r.r2 && r.r3; }).length; const qCnt = subs.filter(t => getTopicState(t.id).quizDone).length; return `<tr class="border-t border-[var(--border-color)]"><td class="py-2.5 pr-3 font-bold text-xs">${u.title}</td><td class="py-2.5 px-2 font-mono text-xs text-center">${nCnt}/${subs.length}</td><td class="py-2.5 px-2 font-mono text-xs text-center">${pCnt}/${subs.length}</td><td class="py-2.5 px-2 font-mono text-xs text-center text-teal-400 font-bold">${r123}/${subs.length}</td><td class="py-2.5 px-2 font-mono text-xs text-center text-emerald-400">${qCnt}/${subs.length}</td><td class="py-2.5 pl-2 font-mono text-xs text-right font-black">${us.pct}%</td></tr>`; }).join('');
+    body.innerHTML = `
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="rounded-2xl glass-subtle p-3.5"><div class="text-[10px] font-extrabold uppercase text-[var(--text-muted)]">NCERT Done</div><div class="mt-1 font-mono text-2xl font-black text-teal-400">${s.ncertDone}/${s.total}</div></div>
+        <div class="rounded-2xl glass-subtle p-3.5"><div class="text-[10px] font-extrabold uppercase text-[var(--text-muted)]">PYQ Done</div><div class="mt-1 font-mono text-2xl font-black text-cyan-400">${s.pyqDone}/${s.total}</div></div>
+        <div class="rounded-2xl glass-subtle p-3.5"><div class="text-[10px] font-extrabold uppercase text-[var(--text-muted)]">Rev-1 • 2 • 3</div><div class="mt-1 font-mono text-sm font-black text-indigo-400">${s.r1Done} • ${s.r2Done} • ${s.r3Done}</div></div>
+        <div class="rounded-2xl glass-subtle p-3.5"><div class="text-[10px] font-extrabold uppercase text-[var(--text-muted)]">Quizzes</div><div class="mt-1 font-mono text-2xl font-black text-emerald-400">${s.quizzesDone}/${s.total}</div></div>
+      </div>
+      <div class="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-subtle)] p-4"><div class="text-xs font-extrabold uppercase tracking-wider text-[var(--text-muted)] mb-2">Layer Coverage Comparison</div><div class="relative h-48 w-full"><canvas id="reportCoverageChart"></canvas></div></div>
+      <div class="rounded-2xl border border-[var(--border-color)] overflow-x-auto"><table class="w-full text-left border-collapse"><thead class="bg-[var(--bg-subtle)] text-[10px] font-extrabold uppercase tracking-wider text-[var(--text-muted)]"><tr><th class="py-2.5 px-3">Unit</th><th class="py-2.5 px-2 text-center">NCERT</th><th class="py-2.5 px-2 text-center">PYQ</th><th class="py-2.5 px-2 text-center">Rev-123</th><th class="py-2.5 px-2 text-center">Quiz</th><th class="py-2.5 px-3 text-right">Mastery</th></tr></thead><tbody>${unitRows}</tbody></table></div>`;
+    const ctx = $('reportCoverageChart')?.getContext('2d');
+    if (ctx && typeof Chart !== 'undefined') { reportChartInstance = new Chart(ctx, { type:'bar', data:{ labels:['NCERT','PYQ','Rev-1','Rev-2','Rev-3','Quiz'], datasets:[{ label:'Topics Completed', data:[s.ncertDone,s.pyqDone,s.r1Done,s.r2Done,s.r3Done,s.quizzesDone], backgroundColor:['#14b8a6','#06b6d4','#38bdf8','#818cf8','#a855f7','#10b981'], borderRadius:8 }] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{ legend:{ display:false } }, scales:{ y:{ min:0, max:s.total, ticks:{ color:'#94a3b8', font:{ size:10 } } }, x:{ ticks:{ color:'#94a3b8', font:{ size:11, weight:'bold' } } } } } }); }
+    if (window.lucide) lucide.createIcons(); return;
+  }
+  const t = SUBTOPIC_MAP[activeReportTopicId] || ALL_SUBTOPICS[0]; const u = UNIT_MAP[t.unitId]; const ch = CHAPTER_MAP[t.chapterId]?.chapter; const r = getTopicState(t.id);
+  const cnt = ['ncert','pyq','r1','r2','r3'].filter(k => r[k]).length; const pct = Math.round(cnt/5*100); const lev = level(r); const rev123Count = ['r1','r2','r3'].filter(k => r[k]).length;
+  $('reportTitle').textContent = t.name; $('reportSubtitle').textContent = `${u?u.title:''} • ${ch?ch.title:''} • Status: ${r.studyStatus||'Not Complete'}`;
+  $('reportTriggeredBadge').textContent = `Triggered by ${(CHIP_META[lastClickedChipKey]?.label||'CHIP').toUpperCase()}`;
+  const stepsHtml = ['ncert','pyq','r1','r2','r3'].map((k, idx) => { const done = !!r[k]; const meta = CHIP_META[k]; const isJustClicked = k === lastClickedChipKey; return `<button type="button" data-report-toggle="${k}" class="w-full text-left rounded-2xl border p-3.5 transition flex items-center justify-between gap-3 ${done?'border-emerald-400/45 bg-emerald-500/10':'border-[var(--border-color)] bg-[var(--bg-subtle)] hover:border-teal-400/50'} ${isJustClicked?'ring-2 ring-teal-400/40':''}"><div class="flex items-center gap-3 min-w-0"><div class="h-8 w-8 shrink-0 rounded-xl font-mono text-xs font-black grid place-items-center ${done?'bg-emerald-500 text-white':'glass-subtle text-[var(--text-muted)]'}">${done?'✓':idx+1}</div><div class="min-w-0"><div class="text-sm font-extrabold flex items-center gap-2"><span>${meta.label}</span>${isJustClicked?'<span class="rounded-full bg-teal-500/20 px-2 py-0.5 text-[9px] font-extrabold text-teal-300">LAST CLICKED</span>':''}</div><div class="text-[11px] text-[var(--text-muted)]">${meta.desc}</div></div></div><span class="rounded-full px-2.5 py-1 text-[10px] font-extrabold ${done?'bg-emerald-500/20 text-emerald-400':'glass-subtle text-[var(--text-muted)]'}">${done?'Completed':'Tap to Mark'}</span></button>`; }).join('');
+  body.innerHTML = `<div class="grid grid-cols-1 sm:grid-cols-3 gap-3"><div class="rounded-2xl glass-subtle p-4"><div class="text-[10px] font-extrabold uppercase tracking-wider text-[var(--text-muted)]">Subtopic Mastery</div><div class="mt-1 font-mono text-3xl font-black text-grad">${pct}%</div><div class="mt-2 h-2 w-full rounded-full bg-slate-500/20 overflow-hidden"><div class="h-full rounded-full bg-gradient-to-r from-teal-400 to-cyan-400 transition-all duration-300" style="width:${pct}%"></div></div></div><div class="rounded-2xl border border-teal-400/30 bg-teal-500/10 p-4"><div class="text-[10px] font-extrabold uppercase tracking-wider text-teal-400">Rev-123 Tracker</div><div class="mt-1 font-mono text-2xl font-black">${rev123Count} / 3</div><div class="mt-1.5 flex items-center gap-1.5 text-[11px] font-bold"><span class="${r.r1?'text-emerald-400':'text-[var(--text-muted)]'}">R1:${r.r1?'✓':'○'}</span><span class="${r.r2?'text-emerald-400':'text-[var(--text-muted)]'}">R2:${r.r2?'✓':'○'}</span><span class="${r.r3?'text-emerald-400':'text-[var(--text-muted)]'}">R3:${r.r3?'✓':'○'}</span></div></div><div class="rounded-2xl glass-subtle p-4 flex flex-col justify-between"><div class="flex items-center justify-between"><span class="text-[10px] font-extrabold uppercase tracking-wider text-[var(--text-muted)]">Difficulty</span><span class="level-btn level-${lev}">${lev}</span></div><div class="mt-2 text-xs font-bold">Quiz: <span class="${r.quizDone?'text-emerald-400':'text-amber-400'}">${r.quizDone?`Done (${r.bestQuizScore||0}/5)`:(cnt===5?'Unlocked!':'Locked')}</span></div></div></div><div class="space-y-2"><div class="text-xs font-extrabold uppercase tracking-wider text-[var(--text-muted)]">Interactive 5-Layer Revision Pipeline</div><div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${stepsHtml}</div></div><div class="rounded-2xl border border-cyan-400/25 bg-cyan-500/10 p-4"><div class="text-[10px] font-extrabold uppercase tracking-widest text-cyan-300 mb-1">Recommended Next Action</div><p class="text-xs sm:text-sm font-semibold leading-relaxed">${getNextRecommendation(r)}</p></div>`;
+  body.querySelectorAll('button[data-report-toggle]').forEach(btn => { btn.addEventListener('click', () => { const key = btn.dataset.reportToggle; lastClickedChipKey = key; r[key] = !r[key]; r.manualLevel = null; if (r[key]) sfxTick(); else sfxUntick(); saveState(); render(); renderProgressReport(); queueSheetSync(); evaluateCompletions(SUBTOPIC_MAP[t.id].chapterId, SUBTOPIC_MAP[t.id].unitId, t.id); }); });
+  if (window.lucide) lucide.createIcons();
+}
+
+/* ============================================================================
+   8. MILESTONES + QUIZ-READY POPUP
+   ============================================================================ */
+const milestoneTips = [['Use active recall','Close NCERT and explain the subtopic aloud in 60 seconds.'],['Draw from memory','Redraw the key diagram without looking, then compare labels.'],['PYQ analysis','Solve 10 topic-wise PYQs and write why each wrong option is wrong.'],['NCERT line hunt','Find the exact NCERT line behind every mistake.'],['Spaced revision','Revise this topic again tomorrow, then after 3 and 7 days.']];
+const milestoneEncouragement = ['A small checkpoint completed is proof that your rank is climbing.','Consistency beats cramming. Protect your next focused study block.','You are mastering concepts through active practice, not passive rereading.'];
+function showMilestonePopup({ emoji, tag, title, message, xpText, nextText, epic=false }) {
+  $('milestoneEmoji').textContent = emoji; $('milestoneTag').textContent = tag;
+  $('milestoneTitle').textContent = title; $('milestoneMessage').textContent = message;
+  $('milestoneXp').textContent = xpText; $('milestoneNext').textContent = nextText;
+  $('milestoneClose').textContent = 'Awesome, Continue Studying →';
+  $('milestoneModal').classList.remove('hidden'); $('milestoneModal').classList.add('flex');
+  sfxCelebrate(); fireConfetti(epic ? 'epic' : 'normal');
+}
+function showQuizReadyPopup(topicId) {
+  const st = SUBTOPIC_MAP[topicId]; if (!st) return; const r = getTopicState(topicId); if (r.quizDone) return;
+  $('milestoneEmoji').textContent = '🧪'; $('milestoneTag').textContent = 'Quiz Unlocked';
+  $('milestoneTitle').textContent = 'All 5 Layers Complete!';
+  $('milestoneMessage').textContent = `"${st.name}" is fully revised (NCERT + PYQ + Rev-123). Take the 5-question NEET statement quiz to lock in your recall.`;
+  $('milestoneXp').textContent = '+50 XP on Quiz Completion';
+  $('milestoneNext').innerHTML = `<div class="flex flex-wrap gap-2 mt-1"><button id="quizPopupStartBtn" type="button" class="rounded-xl bg-gradient-to-r from-teal-500 to-cyan-500 px-4 py-2 text-xs font-extrabold text-white shadow-md hover:brightness-110 transition">▶ Take Quiz Now</button><button id="quizPopupLaterBtn" type="button" class="rounded-xl glass-subtle px-4 py-2 text-xs font-bold hover:border-teal-400/50 transition">Later</button></div>`;
+  $('milestoneClose').textContent = 'Keep Studying →';
+  $('milestoneModal').classList.remove('hidden'); $('milestoneModal').classList.add('flex');
+  sfxCelebrate(); fireConfetti('normal');
+  setTimeout(() => { const startBtn = $('quizPopupStartBtn'), laterBtn = $('quizPopupLaterBtn'); if (startBtn) startBtn.addEventListener('click', () => { $('milestoneModal').classList.add('hidden'); $('milestoneModal').classList.remove('flex'); openQuiz(topicId); }); if (laterBtn) laterBtn.addEventListener('click', () => { $('milestoneModal').classList.add('hidden'); $('milestoneModal').classList.remove('flex'); }); }, 0);
+}
+function evaluateCompletions(affectedChapterId, affectedUnitId, affectedSubtopicId) {
+  const s = computeStats(); const pct = s.pct;
+  if (affectedSubtopicId) { const r = getTopicState(affectedSubtopicId); if (allFive(r) && !r.quizDone) { const key = 'quizready_' + affectedSubtopicId; if (!seenMilestones.has(key)) { seenMilestones.add(key); saveState(); showQuizReadyPopup(affectedSubtopicId); lastRenderedPct = pct; return; } } }
+  if (pct >= 1 && pct > lastRenderedPct && !seenMilestones.has(pct)) { seenMilestones.add(pct); saveState(); const tip = milestoneTips[pct % milestoneTips.length]; const enc = milestoneEncouragement[pct % milestoneEncouragement.length]; const isMajor = pct % 10 === 0 || pct === 25 || pct === 50 || pct === 75 || pct === 100; showMilestonePopup({ emoji: pct === 100 ? '👑' : isMajor ? '🏆' : '🎉', tag: isMajor ? 'Major Milestone Unlocked' : 'Milestone Unlocked', title: `${pct}% Completed!`, message: `${enc} You have completed ${s.done} of ${s.total} subtopics.`, xpText: isMajor ? '+100 Milestone Glory' : '+25 Progress Momentum', nextText: `${tip[0]}: ${tip[1]}`, epic: isMajor }); }
+  else if (affectedChapterId) { const cm = CHAPTER_MAP[affectedChapterId]; if (cm) { const cs = computeChapterStats(cm.chapter); if (cs.isCompleted) { sfxCelebrate(); fireConfetti('normal'); showToast(`🎉 ${cm.chapter.title} — 100% COMPLETED! (+50 XP)`, 'success'); } } }
+  else if (affectedUnitId) { const unit = UNIT_MAP[affectedUnitId]; if (unit) { const us = computeUnitStats(unit); if (us.isCompleted && !unitCelebrated.has(unit.id)) { unitCelebrated.add(unit.id); saveState(); showMilestonePopup({ emoji:'🏆', tag:'100% Unit Mastery Unlocked', title:`UNIT ${unit.num} COMPLETED!`, message:`You completed all ${us.totalCh} chapters and ${us.totalSub} subtopics in ${unit.title}.`, xpText:'+200 Unit Mastery Bonus XP', nextText:'Lock in recall with the Quiz Arena and move to the next unit.', epic:true }); } } }
+  lastRenderedPct = pct;
+}
+
+/* ============================================================================
+   9. GOOGLE SHEET SYNC (auto on every change + manual)
+   ============================================================================ */
+let syncTimer = null, syncBusy = false, syncAgain = false;
+function queueSheetSync() { if (!student) return; clearTimeout(syncTimer); $('syncStatus').textContent = 'Saving progress…'; syncTimer = setTimeout(syncToSheet, 700); }
+async function syncToSheet() {
+  const url = getSheetUrl(); if (!url) { $('syncStatus').textContent = 'Auto-saved locally • Connect Sheet URL in Backup'; return; }
+  if (syncBusy) { syncAgain = true; return; }
+  syncBusy = true; const syncIcon = $('syncIcon'); if (syncIcon) syncIcon.classList.add('animate-spin');
+  try {
+    const s = computeStats();
+    const summary = { pct:s.pct, done:s.done, total:s.total, easy:s.easy, moderate:s.mod, hard:s.hard, quizzesDone:s.quizzesDone, mustStudy:s.mustStudy, chaptersDone:s.chaptersDone, unitsDone:s.unitsDone, xp:s.xp, rank:s.rank.name };
+    const topicRows = ALL_SUBTOPICS.map(t => { const r = getTopicState(t.id); const u = UNIT_MAP[t.unitId]; const ch = CHAPTER_MAP[t.chapterId]?.chapter; return { id:t.id, unit:u?u.title.split(':')[0]:t.unitId, chapter:ch?ch.title.split(':')[0]:t.chapterId, cls:u?u.cls:'', topic:t.name, done:!!r.done, ncert:!!r.ncert, pyq:!!r.pyq, r1:!!r.r1, r2:!!r.r2, r3:!!r.r3, mustStudy:!!r.mustStudy, status:r.studyStatus||'Not Complete', level:level(r), quizDone:!!r.quizDone, bestQuizScore:r.bestQuizScore||0 }; });
+    const res = await fetch(url, { method:'POST', mode:'cors', redirect:'follow', headers:{ 'Content-Type':'text/plain;charset=utf-8' }, body: JSON.stringify({ sheetId: SHEET_ID, student, summary, topicRows, records, updatedAt: new Date().toISOString() }) });
+    const data = await res.json();
+    if (!data.ok) throw new Error(data.error || 'Sync failed');
+    $('syncStatus').textContent = '✓ Synced to Google Sheet'; showToast('Saved to Google Sheet!', 'success');
+  } catch (err) { $('syncStatus').textContent = 'Local backup active • Sheet sync pending'; }
+  finally { syncBusy = false; if (syncIcon) syncIcon.classList.remove('animate-spin'); if (syncAgain) { syncAgain = false; queueSheetSync(); } }
+}
+
+/* ============================================================================
+   10. QUIZ ARENA
+   ============================================================================ */
+let currentQuizSubtopic = null; let quizState = { qIndex:0, answers:[], quiz:null, graded:false, secs:0 }; let quizTimerHandle = null;
+function stopQuizTimer() { if (quizTimerHandle) { clearInterval(quizTimerHandle); quizTimerHandle = null; } }
+function formatTime(sec) { return `${String(Math.floor(sec/60)).padStart(2,'0')}:${String(sec%60).padStart(2,'0')}`; }
+function openQuiz(subtopicId) {
+  const quiz = QUIZ_BANK[subtopicId]; if (!quiz || !quiz.length) { showToast('Quiz coming soon!', 'warn'); return; }
+  currentQuizSubtopic = subtopicId; quizState = { qIndex:0, answers:new Array(quiz.length).fill(-1), quiz, graded:false, secs:0 };
+  const sub = SUBTOPIC_MAP[subtopicId]; $('quizTitle').textContent = sub ? sub.name : 'Practice Quiz'; $('quizSub').textContent = `${quiz.length} NEET statement-based MCQs • Navigate freely & submit`;
+  $('quizResult').classList.add('hidden'); $('quizWarnBanner').classList.add('hidden'); $('quizFooter').classList.remove('hidden'); $('quizNavBar').classList.remove('hidden'); $('quizTimer').textContent = '00:00';
+  $('quizModal').classList.remove('hidden'); $('quizModal').classList.add('flex');
+  stopQuizTimer(); quizTimerHandle = setInterval(() => { quizState.secs++; $('quizTimer').textContent = formatTime(quizState.secs); }, 1000);
+  renderQuizQuestion();
+}
+function closeQuiz() { stopQuizTimer(); $('quizModal').classList.add('hidden'); $('quizModal').classList.remove('flex'); $('quizWarnBanner').classList.add('hidden'); currentQuizSubtopic = null; }
+function renderQuizPills() { const pills = $('quizPills'); pills.innerHTML = ''; quizState.quiz.forEach((_, idx) => { const btn = document.createElement('button'); btn.type = 'button'; const isCur = idx === quizState.qIndex; const answered = quizState.answers[idx] >= 0; btn.className = 'h-8 w-8 rounded-lg font-mono text-xs font-extrabold transition border ' + (isCur ? 'bg-teal-500 text-white border-teal-400 scale-105 shadow-md' : answered ? 'bg-emerald-500/20 text-emerald-400 border-emerald-400/40' : 'glass-subtle text-[var(--text-muted)] hover:border-teal-400/50'); btn.textContent = idx + 1; btn.addEventListener('click', () => { quizState.qIndex = idx; renderQuizQuestion(); }); pills.appendChild(btn); }); }
+function renderQuizQuestion() {
+  const { qIndex, quiz, answers } = quizState; const q = quiz[qIndex]; renderQuizPills();
+  const body = $('quizBody'); body.innerHTML = '';
+  const wrap = document.createElement('div'); wrap.className = 'rounded-2xl border border-[var(--border-color)] bg-[var(--bg-subtle)] p-4 sm:p-5';
+  const stmtsHtml = q.stmts.map(s => `<li class="text-xs sm:text-sm leading-relaxed py-0.5">${s}</li>`).join('');
+  wrap.innerHTML = `<div class="text-[11px] font-extrabold uppercase tracking-widest text-teal-400 mb-2">Question ${qIndex+1} of ${quiz.length}</div><div class="text-sm sm:text-base font-bold mb-3">${q.q}</div><ol class="list-decimal pl-5 mb-4 space-y-0.5 opacity-95">${stmtsHtml}</ol><div class="space-y-2.5" id="optWrap"></div>`;
+  body.appendChild(wrap);
+  const optWrap = wrap.querySelector('#optWrap');
+  q.opts.forEach((opt, idx) => { const el = document.createElement('button'); el.type = 'button'; el.className = 'qopt w-full text-left' + (answers[qIndex] === idx ? ' sel' : ''); el.innerHTML = `<span class="h-5 w-5 shrink-0 rounded-full border border-current grid place-items-center text-[10px] font-black">${answers[qIndex] === idx ? '●' : String.fromCharCode(65+idx)}</span><span>${opt}</span>`; el.addEventListener('click', () => { quizState.answers[qIndex] = idx; sfxTick(); renderQuizQuestion(); }); optWrap.appendChild(el); });
+  const answeredCount = answers.filter(a => a >= 0).length; $('quizProgress').textContent = `${answeredCount} / ${quiz.length} answered`;
+  $('quizPrev').disabled = qIndex === 0; $('quizNext').disabled = qIndex === quiz.length - 1;
+}
+function gradeAndShowQuiz() {
+  stopQuizTimer(); quizState.graded = true;
+  $('quizWarnBanner').classList.add('hidden'); $('quizFooter').classList.add('hidden'); $('quizNavBar').classList.add('hidden');
+  const { quiz, answers, secs } = quizState; let correctCount = 0; const body = $('quizBody'); body.innerHTML = '';
+  quiz.forEach((q, qi) => { const userAns = answers[qi]; const isCorrect = userAns === q.ans; if (isCorrect) correctCount++; const wrap = document.createElement('div'); wrap.className = `rounded-2xl border p-4 sm:p-5 ${isCorrect?'border-emerald-500/40 bg-emerald-500/5':'border-rose-500/40 bg-rose-500/5'}`; const optsHtml = q.opts.map((opt, idx) => { let cls = 'qopt pointer-events-none mb-1.5 text-xs sm:text-sm'; let badge = ''; if (idx === q.ans) { cls += ' correct'; badge = '<span class="ml-auto text-[10px] font-extrabold uppercase">Correct</span>'; } else if (idx === userAns && idx !== q.ans) { cls += ' wrong'; badge = '<span class="ml-auto text-[10px] font-extrabold uppercase">Your Pick</span>'; } return `<div class="${cls}"><span>${opt}</span>${badge}</div>`; }).join(''); wrap.innerHTML = `<div class="flex items-center justify-between gap-2 mb-2"><span class="text-[11px] font-extrabold uppercase tracking-wider text-teal-400">Question ${qi+1}</span><span class="rounded-full px-2.5 py-0.5 text-[10px] font-extrabold ${isCorrect?'bg-emerald-500/20 text-emerald-400':'bg-rose-500/20 text-rose-400'}">${isCorrect?'✓ Correct':(userAns<0?'Skipped':'✗ Incorrect')}</span></div><div class="text-sm font-bold mb-2">${q.q}</div><div class="mb-3">${optsHtml}</div><div class="rounded-xl glass-subtle p-3 text-xs leading-relaxed"><strong class="text-teal-400">NCERT Explanation:</strong> ${q.why}</div>`; body.appendChild(wrap); });
+  const pct = Math.round(correctCount / quiz.length * 100);
+  if (pct >= 80) { sfxCelebrate(); fireConfetti('epic'); } else { sfxCorrect(); }
+  if (currentQuizSubtopic) { const r = getTopicState(currentQuizSubtopic); r.quizDone = true; r.bestQuizScore = Math.max(r.bestQuizScore || 0, correctCount); r.studyStatus = 'Complete'; saveState(); render(); queueSheetSync(); showToast('Quiz saved as Completed! +50 XP', 'success'); }
+  const res = $('quizResult'); res.classList.remove('hidden');
+  res.innerHTML = `<div class="rounded-2xl border border-teal-400/30 bg-gradient-to-br from-teal-500/15 via-cyan-500/10 to-indigo-500/15 p-5 text-center"><div class="text-[10px] font-extrabold uppercase tracking-[.22em] text-teal-400">Quiz Completed &amp; Saved • ${formatTime(secs)}</div><div class="mt-2 font-mono text-4xl font-black text-grad">${correctCount} / ${quiz.length}</div><div class="mt-1 text-sm font-extrabold">${pct}%</div><div class="mt-4 flex flex-wrap justify-center gap-2.5"><button id="quizRetakeBtn" type="button" class="rounded-xl glass-subtle px-4 py-2.5 text-xs font-bold">↺ Retake Quiz</button><button id="quizDoneBtn" type="button" class="rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 px-5 py-2.5 text-xs font-extrabold text-white">Done &amp; Continue →</button></div></div>`;
+  $('quizRetakeBtn').addEventListener('click', () => { if (currentQuizSubtopic) openQuiz(currentQuizSubtopic); });
+  $('quizDoneBtn').addEventListener('click', closeQuiz);
+}
+
+/* ============================================================================
+   11. RENDER
+   ============================================================================ */
+function subtopicMatchesSearch(st, q) { if (!q) return true; if (st.name.toLowerCase().includes(q)) return true; if (Array.isArray(st.bullets) && st.bullets.some(b => b.toLowerCase().includes(q))) return true; return false; }
+const PYQ_CHAPTER_LINKS = {"ch1": "https://cdn.edportal.in/pub-files/__static-page-code-assets/wx8/698aeabc-9d24-49bb-b15d-f1340eeddb3d/pyqroot-biology.html#ch-en-11-1", "ch2": "https://cdn.edportal.in/pub-files/__static-page-code-assets/wx8/698aeabc-9d24-49bb-b15d-f1340eeddb3d/pyqroot-biology.html#ch-en-11-2", "ch3": "https://cdn.edportal.in/pub-files/__static-page-code-assets/wx8/698aeabc-9d24-49bb-b15d-f1340eeddb3d/pyqroot-biology.html#ch-en-11-3", "ch4": "https://cdn.edportal.in/pub-files/__static-page-code-assets/wx8/698aeabc-9d24-49bb-b15d-f1340eeddb3d/pyqroot-biology.html#ch-en-11-4", "ch5": "https://cdn.edportal.in/pub-files/__static-page-code-assets/wx8/698aeabc-9d24-49bb-b15d-f1340eeddb3d/pyqroot-biology.html#ch-en-11-5", "ch6": "https://cdn.edportal.in/pub-files/__static-page-code-assets/wx8/698aeabc-9d24-49bb-b15d-f1340eeddb3d/pyqroot-biology.html#ch-en-11-6", "ch7": "https://cdn.edportal.in/pub-files/__static-page-code-assets/wx8/698aeabc-9d24-49bb-b15d-f1340eeddb3d/pyqroot-biology.html#ch-en-11-7", "ch8": "https://cdn.edportal.in/pub-files/__static-page-code-assets/wx8/698aeabc-9d24-49bb-b15d-f1340eeddb3d/pyqroot-biology.html#ch-en-11-8", "ch9": "https://cdn.edportal.in/pub-files/__static-page-code-assets/wx8/698aeabc-9d24-49bb-b15d-f1340eeddb3d/pyqroot-biology.html#ch-en-11-9", "ch10": "https://cdn.edportal.in/pub-files/__static-page-code-assets/wx8/698aeabc-9d24-49bb-b15d-f1340eeddb3d/pyqroot-biology.html#ch-en-11-10", "ch11": "https://cdn.edportal.in/pub-files/__static-page-code-assets/wx8/698aeabc-9d24-49bb-b15d-f1340eeddb3d/pyqroot-biology.html#ch-en-11-11", "ch12": "https://cdn.edportal.in/pub-files/__static-page-code-assets/wx8/698aeabc-9d24-49bb-b15d-f1340eeddb3d/pyqroot-biology.html#ch-en-11-12", "ch13": "https://cdn.edportal.in/pub-files/__static-page-code-assets/wx8/698aeabc-9d24-49bb-b15d-f1340eeddb3d/pyqroot-biology.html#ch-en-11-13", "ch14": "https://cdn.edportal.in/pub-files/__static-page-code-assets/wx8/698aeabc-9d24-49bb-b15d-f1340eeddb3d/pyqroot-biology.html#ch-en-11-14", "ch15": "https://cdn.edportal.in/pub-files/__static-page-code-assets/wx8/698aeabc-9d24-49bb-b15d-f1340eeddb3d/pyqroot-biology.html#ch-en-11-15", "ch16": "https://cdn.edportal.in/pub-files/__static-page-code-assets/wx8/698aeabc-9d24-49bb-b15d-f1340eeddb3d/pyqroot-biology.html#ch-en-11-16", "ch17": "https://cdn.edportal.in/pub-files/__static-page-code-assets/wx8/698aeabc-9d24-49bb-b15d-f1340eeddb3d/pyqroot-biology.html#ch-en-11-17", "ch18": "https://cdn.edportal.in/pub-files/__static-page-code-assets/wx8/698aeabc-9d24-49bb-b15d-f1340eeddb3d/pyqroot-biology.html#ch-en-11-18", "ch19": "https://cdn.edportal.in/pub-files/__static-page-code-assets/wx8/698aeabc-9d24-49bb-b15d-f1340eeddb3d/pyqroot-biology.html#ch-en-11-19", "ch20": "https://cdn.edportal.in/pub-files/__static-page-code-assets/wx8/698aeabc-9d24-49bb-b15d-f1340eeddb3d/pyqroot-biology.html#ch-en-12-1", "ch21": "https://cdn.edportal.in/pub-files/__static-page-code-assets/wx8/698aeabc-9d24-49bb-b15d-f1340eeddb3d/pyqroot-biology.html#ch-en-12-2", "ch22": "https://cdn.edportal.in/pub-files/__static-page-code-assets/wx8/698aeabc-9d24-49bb-b15d-f1340eeddb3d/pyqroot-biology.html#ch-en-12-3", "ch23": "https://cdn.edportal.in/pub-files/__static-page-code-assets/wx8/698aeabc-9d24-49bb-b15d-f1340eeddb3d/pyqroot-biology.html#ch-en-12-4", "ch24": "https://cdn.edportal.in/pub-files/__static-page-code-assets/wx8/698aeabc-9d24-49bb-b15d-f1340eeddb3d/pyqroot-biology.html#ch-en-12-5", "ch25": "https://cdn.edportal.in/pub-files/__static-page-code-assets/wx8/698aeabc-9d24-49bb-b15d-f1340eeddb3d/pyqroot-biology.html#ch-en-12-6", "ch26": "https://cdn.edportal.in/pub-files/__static-page-code-assets/wx8/698aeabc-9d24-49bb-b15d-f1340eeddb3d/pyqroot-biology.html#ch-en-12-7", "ch27": "https://cdn.edportal.in/pub-files/__static-page-code-assets/wx8/698aeabc-9d24-49bb-b15d-f1340eeddb3d/pyqroot-biology.html#ch-en-12-8", "ch28": "https://cdn.edportal.in/pub-files/__static-page-code-assets/wx8/698aeabc-9d24-49bb-b15d-f1340eeddb3d/pyqroot-biology.html#ch-en-12-9", "ch29": "https://cdn.edportal.in/pub-files/__static-page-code-assets/wx8/698aeabc-9d24-49bb-b15d-f1340eeddb3d/pyqroot-biology.html#ch-en-12-10", "ch30": "https://cdn.edportal.in/pub-files/__static-page-code-assets/wx8/698aeabc-9d24-49bb-b15d-f1340eeddb3d/pyqroot-biology.html#ch-en-12-11", "ch31": "https://cdn.edportal.in/pub-files/__static-page-code-assets/wx8/698aeabc-9d24-49bb-b15d-f1340eeddb3d/pyqroot-biology.html#ch-en-12-12", "ch32": "https://cdn.edportal.in/pub-files/__static-page-code-assets/wx8/698aeabc-9d24-49bb-b15d-f1340eeddb3d/pyqroot-biology.html#ch-en-12-13"};
+function render() {
+  const q = $('search').value.trim().toLowerCase(); const jump = $('unitJump').value;
+  $('clearSearch').classList.toggle('hidden', !q); const host = $('units'); host.innerHTML = '';
+  let visibleUnits = 0, visibleChapters = 0, visibleSubtopics = 0;
+  SYLLABUS_DATA.forEach(unit => {
+    if (jump !== 'ALL' && jump !== unit.id) return;
+    if (activeFocus === 'class-11' && unit.cls !== '11') return;
+    if (activeFocus === 'class-12' && unit.cls !== '12') return;
+    const unitStats = computeUnitStats(unit); const unitTitleMatches = q && unit.title.toLowerCase().includes(q); const filteredChapters = [];
+    unit.chapters.forEach(ch => {
+      const chStats = computeChapterStats(ch); const chTitleMatches = q && ch.title.toLowerCase().includes(q);
+      if (activeFocus === 'completed-chapters' && !chStats.isCompleted) return;
+      if (activeFocus === 'in-progress' && (chStats.done === 0 || chStats.isCompleted)) return;
+      if (activeFocus === 'pending' && chStats.isCompleted) return;
+      const matchingSubs = ch.subtopics.filter(st => { const r = getTopicState(st.id); if (activeFocus === 'priority' && !r.mustStudy) return false; if (activeFocus === 'pending' && r.done) return false; if (activeFocus === 'quizready' && !(allFive(r) && !r.quizDone)) return false; if (activeFocus === 'quizdone' && !r.quizDone) return false; if (q && !unitTitleMatches && !chTitleMatches && !subtopicMatchesSearch(st, q)) return false; return true; });
+      if (matchingSubs.length > 0) filteredChapters.push({ ch, chStats, matchingSubs });
+    });
+    if (!filteredChapters.length) return; visibleUnits++;
+    const isUnitCollapsed = collapsedUnits.has(unit.id);
+    const unitCard = document.createElement('article'); unitCard.className = `glass overflow-hidden transition-all duration-300 ${unitStats.isCompleted ? 'unit-card-completed' : ''} ${isUnitCollapsed ? 'is-collapsed' : ''}`;
+    const unitHeader = document.createElement('div'); unitHeader.className = `p-5 cursor-pointer select-none transition ${unitStats.isCompleted ? 'bg-gradient-to-r from-amber-500/10 via-emerald-500/10 to-teal-500/10' : 'hover:bg-teal-500/5'}`;
+    unitHeader.innerHTML = `<div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between"><div class="flex items-start sm:items-center gap-3 min-w-0 flex-1"><span class="chevron-rot mt-0.5 sm:mt-0 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl glass-subtle text-xs font-black">▾</span><div class="min-w-0 flex-1"><div class="flex flex-wrap items-center gap-2"><h2 class="text-base sm:text-lg font-black tracking-tight">${unit.title}</h2><span class="rounded-full bg-teal-500/15 border border-teal-400/30 px-2.5 py-0.5 text-[10px] font-extrabold uppercase text-teal-400">Class ${unit.cls}</span>${unitStats.isCompleted ? `<span class="unit-complete-banner rounded-full px-3 py-0.5 text-[11px] font-black uppercase tracking-wider text-amber-300 shadow-sm">🏆 UNIT ${unit.num} COMPLETED (100%)</span>` : `<span class="rounded-full glass-subtle px-2.5 py-0.5 font-mono text-[11px] font-extrabold text-cyan-400">${unitStats.pct}% Complete</span>`}</div><div class="mt-2 flex flex-wrap items-center gap-3 text-[11px] font-semibold text-[var(--text-muted)]"><span>Chapters: <strong class="text-[var(--text-main)]">${unitStats.completedCh}/${unitStats.totalCh}</strong></span><span>•</span><span>Subtopics: <strong class="text-[var(--text-main)]">${unitStats.doneSub}/${unitStats.totalSub}</strong></span></div></div></div><div class="flex items-center gap-3 shrink-0 pl-11 lg:pl-0"><div class="w-32 sm:w-44"><div class="flex justify-between font-mono text-[10px] font-extrabold mb-1"><span class="${unitStats.isCompleted?'text-emerald-400':'text-[var(--text-muted)]'}">${unitStats.isCompleted?'MASTERED':'UNIT PROGRESS'}</span><span class="${unitStats.isCompleted?'text-amber-400':'text-teal-400'}">${unitStats.pct}%</span></div><div class="h-2.5 w-full rounded-full bg-slate-500/20 overflow-hidden"><div class="h-full rounded-full transition-all duration-500 ${unitStats.isCompleted?'bg-gradient-to-r from-amber-400 via-emerald-400 to-teal-400':'bg-gradient-to-r from-teal-400 to-cyan-400'}" style="width:${unitStats.pct}%"></div></div></div><button type="button" data-unit-batch="${unit.id}" class="rounded-xl px-3 py-2 text-[11px] font-extrabold border transition ${unitStats.isCompleted?'border-amber-400/40 bg-amber-500/15 text-amber-300 hover:bg-amber-500/25':'glass-subtle hover:border-teal-400/50 text-[var(--text-main)]'}" title="${unitStats.isCompleted?'Reset entire unit':'Mark all subtopics in this unit complete'}">${unitStats.isCompleted?'↺ Reset Unit':'✓ Complete Unit'}</button></div></div>`;
+    unitHeader.addEventListener('click', e => { if (e.target.closest('button[data-unit-batch]')) return; if (collapsedUnits.has(unit.id)) collapsedUnits.delete(unit.id); else collapsedUnits.add(unit.id); saveState(); render(); });
+    unitCard.appendChild(unitHeader);
+    const chaptersWrap = document.createElement('div'); chaptersWrap.className = `p-4 sm:p-5 pt-1 space-y-4 border-t border-[var(--border-color)] ${isUnitCollapsed ? 'collapsed-content' : ''}`;
+    filteredChapters.forEach(({ ch, chStats, matchingSubs }) => {
+      visibleChapters++; visibleSubtopics += matchingSubs.length;
+      const isChCollapsed = collapsedChapters.has(ch.id);
+      const chCard = document.createElement('div'); chCard.className = `rounded-2xl border border-[var(--border-color)] bg-[var(--bg-subtle)] overflow-hidden transition-all duration-300 ${chStats.isCompleted ? 'chapter-card-completed' : ''} ${isChCollapsed ? 'is-collapsed' : ''}`;
+      const chHeader = document.createElement('div'); chHeader.className = 'p-4 cursor-pointer select-none flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between hover:bg-teal-500/5 transition';
+      chHeader.innerHTML = `<div class="flex items-start sm:items-center gap-2.5 min-w-0 flex-1"><span class="chevron-rot mt-0.5 sm:mt-0 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border border-[var(--border-color)] bg-[var(--bg-surface)] text-[11px] font-bold">▾</span><div class="min-w-0 flex-1"><div class="flex flex-wrap items-center gap-2"><h3 class="text-sm sm:text-base font-extrabold leading-snug">${ch.title}</h3>${chStats.isCompleted ? `<span class="inline-flex items-center gap-1 rounded-full bg-emerald-500/20 border border-emerald-400/50 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-emerald-400 shadow-sm">✓ CHAPTER ${ch.num} COMPLETED (100%)</span>` : `<span class="rounded-full border border-[var(--border-color)] bg-[var(--bg-surface)] px-2.5 py-0.5 font-mono text-[11px] font-extrabold text-teal-400">${chStats.pct}%</span>`}</div><div class="mt-1 flex items-center gap-2 text-[11px] font-medium text-[var(--text-muted)]"><span>${chStats.done} of ${chStats.total} subtopics completed</span></div></div></div><div class="flex items-center gap-2.5 shrink-0 pl-8 sm:pl-0"><div class="w-24 sm:w-28 h-2 rounded-full bg-slate-500/20 overflow-hidden"><div class="h-full rounded-full transition-all duration-500 ${chStats.isCompleted?'bg-emerald-400':'bg-gradient-to-r from-teal-400 to-cyan-400'}" style="width:${chStats.pct}%"></div></div><button type="button" data-ch-batch="${ch.id}" data-unit-ref="${unit.id}" class="rounded-lg px-2.5 py-1 text-[11px] font-extrabold border transition ${chStats.isCompleted?'border-emerald-400/45 bg-emerald-500/15 text-emerald-400 hover:bg-emerald-500/25':'border-[var(--border-color)] bg-[var(--bg-surface)] hover:border-teal-400/50'}">${chStats.isCompleted?'✓ Done (Reset)':'Mark All Done'}</button>${chStats.isCompleted ? `<a data-pyq-link href="${PYQ_CHAPTER_LINKS[ch.id] || '#'}" target="_blank" rel="noopener noreferrer" class="rounded-xl px-5 py-3 min-h-11 text-sm sm:text-base font-black border-2 border-cyan-300 bg-cyan-400/25 text-cyan-100 hover:bg-cyan-400/40 hover:scale-[1.03] shadow-lg shadow-cyan-500/20 transition-all whitespace-nowrap">📘 OPEN NCERT PYQ</a>` : `<span title="Complete all chapter subtopics to unlock" class="rounded-xl px-5 py-3 min-h-11 text-sm sm:text-base font-extrabold border-2 border-slate-500/40 bg-slate-500/10 text-slate-400 whitespace-nowrap">🔒 PYQ LOCKED</span>`}</div>`;
+      chHeader.addEventListener('click', e => { if (e.target.closest('button[data-ch-batch], a[data-pyq-link]')) return; if (collapsedChapters.has(ch.id)) collapsedChapters.delete(ch.id); else collapsedChapters.add(ch.id); saveState(); render(); });
+      chCard.appendChild(chHeader);
+      const subList = document.createElement('div'); subList.className = `divide-y divide-[var(--border-color)] border-t border-[var(--border-color)] bg-[var(--bg-surface)] ${isChCollapsed ? 'collapsed-content' : ''}`;
+      matchingSubs.forEach(st => {
+        const r = getTopicState(st.id); const hasBullets = Array.isArray(st.bullets) && st.bullets.length > 0; const checkedBulletsCount = hasBullets ? st.bullets.filter(b => !!r.bullets[b]).length : 0; const lev = level(r); const cnt = ['ncert','pyq','r1','r2','r3'].filter(k => r[k]).length;
+        const row = document.createElement('div'); row.className = `px-4 py-3 transition ${r.done?'bg-emerald-500/[0.04]':'hover:bg-teal-500/[0.03]'} ${r.mustStudy?'border-l-[3px] border-l-rose-500':''}`;
+        const layerBtn = (key, label) => `<button type="button" data-layer="${key}" data-st="${st.id}" class="layer-chip ${r[key]?'active':''}">${r[key]?'✓ ':''}${label}</button>`;
+        const quizAction = r.quizDone ? `<button type="button" data-openquiz="${st.id}" class="rounded-full bg-emerald-500/20 border border-emerald-400/40 px-2.5 py-1 text-[10px] font-extrabold text-emerald-400 hover:bg-emerald-500/30 transition">✓ QUIZ DONE (${r.bestQuizScore||0}/5)</button>` : allFive(r) ? `<button type="button" data-openquiz="${st.id}" class="pulse-quiz rounded-full bg-gradient-to-r from-teal-500 to-cyan-500 px-3 py-1 text-[10px] font-extrabold text-white hover:brightness-110 transition">▶ OPEN QUIZ</button>` : `<span class="rounded-full glass-subtle px-2.5 py-1 text-[10px] font-bold text-[var(--text-muted)]">${cnt}/5 to unlock quiz</span>`;
+        const bulletsHtml = hasBullets ? `<div class="mt-2.5 pl-8 flex flex-wrap items-center gap-1.5"><span class="text-[10px] font-extrabold uppercase tracking-wider text-[var(--text-muted)] mr-1">Sub-points (${checkedBulletsCount}/${st.bullets.length}):</span>${st.bullets.map(b => { const bDone = !!r.bullets[b]; return `<button type="button" data-bullet="${encodeURIComponent(b)}" data-st="${st.id}" class="bullet-pill ${bDone?'checked':''}"><span>${bDone?'✓':'○'}</span><span>${b}</span></button>`; }).join('')}</div>` : '';
+        row.innerHTML = `<div class="flex flex-col gap-2 lg:flex-row lg:items-center lg:justify-between"><div class="flex items-start sm:items-center gap-3 min-w-0 flex-1"><button type="button" data-toggle-done="${st.id}" class="main-check mt-0.5 sm:mt-0 ${r.done?'checked':''}" title="Mark subtopic complete">${r.done?'✓':''}</button><div class="min-w-0 flex-1"><div class="flex flex-wrap items-center gap-2"><span class="font-mono text-xs font-extrabold text-teal-400">${st.num}.</span><span class="text-xs sm:text-sm font-bold leading-snug ${r.done?'line-through opacity-75':''}">${st.name}</span>${r.mustStudy?'<span class="rounded-full bg-rose-500/15 px-2 py-0.5 text-[9px] font-extrabold uppercase text-rose-400">★ Priority</span>':''}<span class="level-btn level-${lev}">${lev}</span>${quizAction}</div><div class="mt-2 flex flex-wrap items-center gap-1.5">${layerBtn('ncert','NCERT')}${layerBtn('pyq','PYQ')}${layerBtn('r1','Rev-1')}${layerBtn('r2','Rev-2')}${layerBtn('r3','Rev-3')}<button type="button" data-star="${st.id}" class="ml-1 rounded-lg border px-2 py-0.5 text-xs font-extrabold transition ${r.mustStudy?'border-rose-400/50 bg-rose-500/15 text-rose-400':'border-[var(--border-color)] glass-subtle text-[var(--text-muted)] hover:text-rose-400'}" title="Toggle High-Yield Priority">${r.mustStudy?'★':'☆'}</button><button type="button" data-report="${st.id}" class="rounded-lg px-2.5 py-1 text-[11px] font-bold border border-teal-400/30 bg-teal-500/10 text-teal-400 hover:bg-teal-500/20 transition">📊 Report</button></div></div></div></div>${bulletsHtml}`;
+        subList.appendChild(row);
+      });
+      chCard.appendChild(subList); chaptersWrap.appendChild(chCard);
+    });
+    unitCard.appendChild(chaptersWrap); host.appendChild(unitCard);
+  });
+  $('emptyState').classList.toggle('hidden', visibleUnits > 0);
+  $('filterSummary').textContent = `${visibleUnits} Unit${visibleUnits===1?'':'s'} • ${visibleChapters} Chapters • ${visibleSubtopics} Subtopics`;
+  const g = computeStats(); $('overall').textContent = `${g.pct}%`; $('topThinBar').style.width = `${g.pct}%`;
+  const circ = 314.16; $('overallRing').style.strokeDashoffset = (circ - (g.pct/100)*circ).toFixed(2);
+  $('activityFraction').textContent = `${g.done} / ${g.total} subtopics`;
+  $('quizMasteredPill').textContent = `${g.quizzesDone} / ${g.total} Quizzes`;
+  $('mustStudyPill').textContent = `${g.mustStudy} Priority`;
+  $('unitsCount').textContent = g.unitsDone; $('chaptersCount').textContent = g.chaptersDone;
+  $('topicsCount').textContent = g.done; $('topicsTotal').textContent = `/ ${g.total}`;
+  $('xpBadge').textContent = `${g.xp} XP`; $('rankLabel').textContent = `• ${g.rank.name.split(' ').slice(-1)[0]}`;
+  $('targetLine').textContent = `Goal: ${student?.target||'340'}+ / 360 in NEET Biology`;
+  bindDynamicEvents(host); updateUnitChart(); if (window.lucide) lucide.createIcons();
+}
+
+/* ============================================================================
+   12. EVENT BINDINGS
+   ============================================================================ */
+function bindDynamicEvents(container) {
+  container.querySelectorAll('button[data-toggle-done]').forEach(btn => { btn.addEventListener('click', () => { const id = btn.dataset.toggleDone; const st = SUBTOPIC_MAP[id]; const r = getTopicState(id); r.done = !r.done; if (Array.isArray(st.bullets)) st.bullets.forEach(b => { r.bullets[b] = r.done; }); if (r.done) sfxTick(); else sfxUntick(); saveState(); render(); evaluateCompletions(st.chapterId, st.unitId, st.id); queueSheetSync(); }); });
+  container.querySelectorAll('button[data-bullet]').forEach(btn => { btn.addEventListener('click', () => { const id = btn.dataset.st; const b = decodeURIComponent(btn.dataset.bullet); const st = SUBTOPIC_MAP[id]; const r = getTopicState(id); r.bullets[b] = !r.bullets[b]; if (Array.isArray(st.bullets) && st.bullets.length) r.done = st.bullets.every(x => !!r.bullets[x]); if (r.bullets[b]) sfxTick(); else sfxUntick(); saveState(); render(); evaluateCompletions(st.chapterId, st.unitId, st.id); queueSheetSync(); }); });
+  container.querySelectorAll('button[data-layer]').forEach(btn => { btn.addEventListener('click', () => { const id = btn.dataset.st; const key = btn.dataset.layer; const st = SUBTOPIC_MAP[id]; const r = getTopicState(id); r[key] = !r[key]; r.manualLevel = null; if (allFive(r)) r.studyStatus = 'Complete'; if (r[key]) sfxTick(); else sfxUntick(); saveState(); render(); if (autoOpenReport) openProgressReport(id, key, 'topic'); queueSheetSync(); evaluateCompletions(st.chapterId, st.unitId, st.id); }); });
+  container.querySelectorAll('button[data-star]').forEach(btn => { btn.addEventListener('click', () => { const id = btn.dataset.star; const r = getTopicState(id); r.mustStudy = !r.mustStudy; saveState(); render(); showToast(r.mustStudy ? 'Added to Priority ★' : 'Removed from Priority', 'info'); }); });
+  container.querySelectorAll('button[data-report]').forEach(btn => { btn.addEventListener('click', () => openProgressReport(btn.dataset.report, 'ncert', 'topic')); });
+  container.querySelectorAll('button[data-openquiz]').forEach(btn => { btn.addEventListener('click', () => openQuiz(btn.dataset.openquiz)); });
+  container.querySelectorAll('button[data-ch-batch]').forEach(btn => { btn.addEventListener('click', e => { e.stopPropagation(); const chId = btn.dataset.chBatch; const cm = CHAPTER_MAP[chId]; if (!cm) return; const ch = cm.chapter; const target = !computeChapterStats(ch).isCompleted; ch.subtopics.forEach(st => { const r = getTopicState(st.id); r.done = target; if (Array.isArray(st.bullets)) st.bullets.forEach(b => { r.bullets[b] = target; }); }); if (!target) sfxUntick(); saveState(); render(); evaluateCompletions(chId, cm.unit.id); queueSheetSync(); }); });
+  container.querySelectorAll('button[data-unit-batch]').forEach(btn => { btn.addEventListener('click', e => { e.stopPropagation(); const unitId = btn.dataset.unitBatch; const unit = UNIT_MAP[unitId]; if (!unit) return; const target = !computeUnitStats(unit).isCompleted; unit.chapters.forEach(ch => { ch.subtopics.forEach(st => { const r = getTopicState(st.id); r.done = target; if (Array.isArray(st.bullets)) st.bullets.forEach(b => { r.bullets[b] = target; }); }); }); if (!target) sfxUntick(); saveState(); render(); evaluateCompletions(null, unitId); queueSheetSync(); }); });
+}
+
+/* ============================================================================
+   13. STATIC CONTROLS & INIT
+   ============================================================================ */
+function applyTheme() { document.documentElement.classList.toggle('dark', themeMode === 'dark'); const icon = $('themeIcon'); if (icon) icon.setAttribute('data-lucide', themeMode === 'dark' ? 'sun' : 'moon'); if (window.lucide) lucide.createIcons(); updateUnitChart(); }
+function updateStreak() { const today = new Date().toISOString().slice(0,10); const st = safeGet(STORAGE_KEY + '_streak', { count:1, last:today }); if (st.last !== today) { const diff = Math.round((new Date(today) - new Date(st.last)) / 86400000); st.count = diff === 1 ? st.count + 1 : 1; st.last = today; safeSet(STORAGE_KEY + '_streak', st); } $('streakLabel').textContent = `🔥 ${st.count}-day streak`; }
+function openProfileGate() { $('profileGate').classList.remove('hidden'); if (student) { $('studentName').value = student.name || ''; $('studentClass').value = student.class || ''; $('studentTarget').value = student.target || '340'; } document.querySelectorAll('.avatar-pick').forEach(el => el.classList.toggle('selected', el.dataset.avatar === selectedAvatar)); if (window.lucide) lucide.createIcons(); }
+
+$('profileForm').addEventListener('submit', e => { e.preventDefault(); const name = $('studentName').value.trim(), cls = $('studentClass').value, target = $('studentTarget').value; if (!name || !cls) { showToast('Please fill your name and class.', 'warn'); return; } student = { name, class: cls, target }; saveState(); $('studentLine').textContent = `${name} • Class ${cls} • Target ${target}/360`; $('headerAvatar').textContent = selectedAvatar; $('profileGate').classList.add('hidden'); showToast(`Welcome, ${name}! Let's hit ${target}+.`, 'success'); render(); queueSheetSync(); });
+$('avatarPicker').addEventListener('click', e => { const btn = e.target.closest('.avatar-pick'); if (!btn) return; selectedAvatar = btn.dataset.avatar; document.querySelectorAll('.avatar-pick').forEach(el => el.classList.toggle('selected', el === btn)); saveState(); });
+
+$('openOverallReportBtn').addEventListener('click', () => openProgressReport(activeReportTopicId || ALL_SUBTOPICS[0].id, 'rev-123', 'overall'));
+$('tabSubtopicReport').addEventListener('click', () => { activeReportTab = 'topic'; renderProgressReport(); });
+$('tabOverallReport').addEventListener('click', () => { activeReportTab = 'overall'; renderProgressReport(); });
+$('autoOpenReportCheckbox').addEventListener('change', e => { autoOpenReport = !!e.target.checked; saveState(); showToast(autoOpenReport ? 'Auto-open report ON' : 'Auto-open report OFF', 'info'); });
+$('reportClose').addEventListener('click', closeProgressReport);
+$('reportDoneBtn').addEventListener('click', closeProgressReport);
+$('reportQuizBtn').addEventListener('click', () => { const id = activeReportTopicId; closeProgressReport(); if (id) openQuiz(id); });
+$('reportCopyBtn').addEventListener('click', () => { const txt = activeReportTab === 'overall' ? (() => { const s = computeStats(); return `BioApex Premium Overall Report — ${student?.name||'Student'}: ${s.pct}% (${s.done}/${s.total}), NCERT ${s.ncertDone}, PYQ ${s.pyqDone}, Rev-1 ${s.r1Done}, Rev-2 ${s.r2Done}, Rev-3 ${s.r3Done}, Quizzes ${s.quizzesDone}, Chapters ${s.chaptersDone}/32, Units ${s.unitsDone}/10, XP ${s.xp} (${s.rank.name}).`; })() : buildSubtopicReportText(activeReportTopicId); if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(() => showToast('Report copied!', 'success')).catch(() => fallbackCopy(txt)); else fallbackCopy(txt); });
+
+$('milestoneClose').addEventListener('click', () => { $('milestoneModal').classList.add('hidden'); $('milestoneModal').classList.remove('flex'); });
+$('badgesBtn').addEventListener('click', () => { const s = computeStats(); $('modalRankName').textContent = s.rank.name; $('modalRankIcon').textContent = s.rank.icon; $('modalXpSub').textContent = s.nextRank ? `${s.xp} XP • Next rank at ${s.nextRank.min} XP` : `${s.xp} XP • Max rank achieved!`; $('badgesGrid').innerHTML = getBadges(s).map(b => `<div class="rounded-2xl border p-3.5 text-center ${b.earned?'border-emerald-400/40 bg-emerald-500/10':'border-[var(--border-color)] glass-subtle opacity-60'}"><div class="text-3xl mb-1">${b.icon}</div><div class="text-xs font-extrabold">${b.name}</div><div class="text-[10px] text-[var(--text-muted)] mt-0.5">${b.desc}</div><div class="mt-1.5 text-[10px] font-extrabold ${b.earned?'text-emerald-400':'text-[var(--text-muted)]'}">${b.earned?'✓ Earned':'Locked'}</div></div>`).join(''); $('badgesModal').classList.remove('hidden'); $('badgesModal').classList.add('flex'); });
+$('badgesClose').addEventListener('click', () => { $('badgesModal').classList.add('hidden'); $('badgesModal').classList.remove('flex'); });
+
+$('backupBtn').addEventListener('click', () => { $('resetConfirmWrap').classList.add('hidden'); $('sheetUrlInput').value = safeGet(STORAGE_KEY + '_sheet_url', '') || ''; $('backupModal').classList.remove('hidden'); $('backupModal').classList.add('flex'); });
+$('backupClose').addEventListener('click', () => { $('backupModal').classList.add('hidden'); $('backupModal').classList.remove('flex'); });
+$('saveSheetUrlBtn').addEventListener('click', () => { const url = $('sheetUrlInput').value.trim(); safeSet(STORAGE_KEY + '_sheet_url', url); showToast(url ? 'Override saved! Syncing…' : 'Override cleared — using built-in endpoint.', 'info'); queueSheetSync(); });
+$('exportJsonBtn').addEventListener('click', () => { const blob = new Blob([JSON.stringify({ app:'BioApex Premium', exportedAt:new Date().toISOString(), student, records, selectedAvatar, themeMode, soundOn, seenMilestones:Array.from(seenMilestones), unitCelebrated:Array.from(unitCelebrated) }, null, 2)], { type:'application/json' }); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = `BioApex_Premium_Backup_${new Date().toISOString().slice(0,10)}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); showToast('JSON backup downloaded!', 'success'); });
+$('importJsonInput').addEventListener('change', e => { const file = e.target.files?.[0]; if (!file) return; const reader = new FileReader(); reader.onload = () => { try { const data = JSON.parse(reader.result); if (data.records) records = data.records; if (data.student) student = data.student; if (data.selectedAvatar) selectedAvatar = data.selectedAvatar; if (data.themeMode) themeMode = data.themeMode; if (typeof data.soundOn === 'boolean') soundOn = data.soundOn; if (Array.isArray(data.seenMilestones)) seenMilestones = new Set(data.seenMilestones); if (Array.isArray(data.unitCelebrated)) unitCelebrated = new Set(data.unitCelebrated); ALL_SUBTOPICS.forEach(st => { const r = Object.assign(defaults(), records[st.id] || {}); if (!r.bullets) r.bullets = {}; records[st.id] = r; }); saveState(); applyTheme(); render(); $('backupModal').classList.add('hidden'); $('backupModal').classList.remove('flex'); if (student) { $('studentLine').textContent = `${student.name} • Class ${student.class} • Target ${student.target||340}/360`; $('headerAvatar').textContent = selectedAvatar; } showToast('Backup restored!', 'success'); queueSheetSync(); } catch (err) { showToast('Invalid JSON backup file.', 'warn'); } }; reader.readAsText(file); e.target.value = ''; });
+function fallbackCopy(text) { const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); showToast('Report copied!', 'success'); } catch (e) { showToast('Unable to copy.', 'warn'); } ta.remove(); }
+$('copySummaryBtn').addEventListener('click', () => { const s = computeStats(); const unitLines = SYLLABUS_DATA.map(u => { const us = computeUnitStats(u); return `• ${u.title}: ${us.pct}% (${us.completedCh}/${us.totalCh} chapters, ${us.doneSub}/${us.totalSub} subtopics)${us.isCompleted?' [COMPLETED]':''}`; }).join('\n'); const report = [`BioApex Premium — NEET Biology Syllabus Mastery Report`, `Student: ${student?.name||'Student'} (Class ${student?.class||'-'}) • Target: ${student?.target||'340'}+/360`, `Overall: ${s.pct}% (${s.done}/${s.total} subtopics) • Chapters: ${s.chaptersDone}/32 • Units: ${s.unitsDone}/10`, `XP: ${s.xp} (${s.rank.name}) • Quizzes: ${s.quizzesDone}/${s.total}`, `\nUnit Breakdown:\n${unitLines}`].join('\n'); if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(report).then(() => showToast('Full report copied!', 'success')).catch(() => fallbackCopy(report)); else fallbackCopy(report); });
+$('resetProgressBtn').addEventListener('click', () => $('resetConfirmWrap').classList.remove('hidden'));
+$('resetCancelBtn').addEventListener('click', () => $('resetConfirmWrap').classList.add('hidden'));
+$('resetYesBtn').addEventListener('click', () => { records = {}; ALL_SUBTOPICS.forEach(st => { records[st.id] = defaults(); }); seenMilestones.clear(); unitCelebrated.clear(); saveState(); render(); $('resetConfirmWrap').classList.add('hidden'); $('backupModal').classList.add('hidden'); $('backupModal').classList.remove('flex'); showToast('All progress reset.', 'warn'); });
+
+$('soundToggle').addEventListener('click', () => { soundOn = !soundOn; const icon = $('soundIcon'); if (icon) icon.setAttribute('data-lucide', soundOn ? 'volume-2' : 'volume-x'); if (window.lucide) lucide.createIcons(); saveState(); showToast(soundOn ? 'Sounds ON 🔊' : 'Sounds muted 🔇', 'info'); });
+$('themeToggle').addEventListener('click', () => { themeMode = themeMode === 'dark' ? 'light' : 'dark'; applyTheme(); saveState(); });
+$('syncBtn').addEventListener('click', () => { showToast('Syncing…', 'info'); syncToSheet(); });
+$('editProfileBtn').addEventListener('click', openProfileGate);
+
+$('search').addEventListener('input', render);
+$('clearSearch').addEventListener('click', () => { $('search').value = ''; render(); });
+$('unitJump').addEventListener('change', render);
+document.querySelectorAll('.filter-pill[data-focus]').forEach(pill => { pill.addEventListener('click', () => { activeFocus = pill.dataset.focus; document.querySelectorAll('.filter-pill[data-focus]').forEach(p => p.classList.toggle('active', p === pill)); render(); }); });
+$('resetFiltersBtn').addEventListener('click', () => { $('search').value = ''; $('unitJump').value = 'ALL'; activeFocus = 'all'; document.querySelectorAll('.filter-pill[data-focus]').forEach(p => p.classList.toggle('active', p.dataset.focus === 'all')); render(); });
+$('toggleUnitsBtn').addEventListener('click', () => { const allCollapsed = SYLLABUS_DATA.every(u => collapsedUnits.has(u.id)); if (allCollapsed) { collapsedUnits.clear(); $('toggleUnitsTxt').textContent = 'Collapse Units'; } else { SYLLABUS_DATA.forEach(u => collapsedUnits.add(u.id)); $('toggleUnitsTxt').textContent = 'Expand Units'; } saveState(); render(); });
+$('toggleChaptersBtn').addEventListener('click', () => { const allIds = SYLLABUS_DATA.flatMap(u => u.chapters.map(c => c.id)); const allCollapsed = allIds.every(id => collapsedChapters.has(id)); if (allCollapsed) { collapsedChapters.clear(); $('toggleChaptersTxt').textContent = 'Collapse Chapters'; } else { allIds.forEach(id => collapsedChapters.add(id)); $('toggleChaptersTxt').textContent = 'Expand Chapters'; } saveState(); render(); });
+
+$('quizClose').addEventListener('click', closeQuiz);
+$('quizPrev').addEventListener('click', () => { if (quizState.qIndex > 0) { quizState.qIndex--; renderQuizQuestion(); } });
+$('quizNext').addEventListener('click', () => { if (quizState.qIndex < quizState.quiz.length - 1) { quizState.qIndex++; renderQuizQuestion(); } });
+$('quizSubmit').addEventListener('click', () => { const unanswered = quizState.answers.filter(a => a < 0).length; if (unanswered > 0) { $('quizWarnText').textContent = `You still have ${unanswered} unanswered question(s). Submit now?`; $('quizWarnBanner').classList.remove('hidden'); return; } gradeAndShowQuiz(); });
+$('quizWarnCancel').addEventListener('click', () => $('quizWarnBanner').classList.add('hidden'));
+$('quizWarnConfirm').addEventListener('click', gradeAndShowQuiz);
+
+document.addEventListener('keydown', e => { if (e.key === '/' && !['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)) { e.preventDefault(); $('search').focus(); } if (e.key === 'Escape') ['reportModal','milestoneModal','quizModal','badgesModal','backupModal'].forEach(id => { $(id).classList.add('hidden'); $(id).classList.remove('flex'); }); });
+
+SYLLABUS_DATA.forEach(u => { const opt = document.createElement('option'); opt.value = u.id; opt.textContent = `${u.title} (${u.chapters.length} Ch)`; $('unitJump').appendChild(opt); });
+
+/* INIT */
+loadState(); updateStreak(); applyTheme();
+$('soundIcon').setAttribute('data-lucide', soundOn ? 'volume-2' : 'volume-x');
+if (student) { $('studentLine').textContent = `${student.name} • Class ${student.class} • Target ${student.target||340}/360`; $('headerAvatar').textContent = selectedAvatar; $('profileGate').classList.add('hidden'); } else openProfileGate();
+render();
+if (window.lucide) lucide.createIcons();
+</script>
+</body>
+</html>
